@@ -1,0 +1,40 @@
+:root {
+  --color-ink: #1b1238;
+  --color-muted: #5d5878;
+  --color-deep: #2a0f63;
+  --color-royal: #6a3cf0;
+  --color-royal-dark: #5228d6;
+  --color-primary: #1f5fbf;
+  --color-secondary: #0f766e;
+  --color-accent: #ffc83d;
+  --color-lavender: #c9b8ff;
+  --color-lavender-soft: #ece6ff;
+  --color-mist: #f6f4fc;
+  --color-cream: #fff9ee;
+  --color-cream-border: #f3e6c8;
+  --color-surface: #ffffff;
+  --color-line: #e7e3f3;
+
+  --color-success: #1b7f3b;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #86efac;
+
+  --color-retry: #b45309;
+  --color-retry-bg: #fffbeb;
+  --color-retry-border: #fcd34d;
+
+  --color-rose: #be185d;
+
+  --font-body: 'Andika', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --radius-card: 24px;
+  --radius-inner: 20px;
+  --radius-btn: 12px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(27 18 56 / 0.04), 0 12px 32px -12px rgb(42 15 99 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(27 18 56 / 0.05), 0 24px 48px -18px rgb(42 15 99 / 0.2);
+  --shadow-btn: 0 8px 20px -6px rgba(106, 60, 240, 0.45);
+  --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
