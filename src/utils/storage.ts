@@ -1,0 +1,43 @@
+import { LessonProgressRecord, ProgressMap } from '../types/curriculum';
+
+const STORAGE_KEY = 'intellia360_p3_reading_progress_v1';
+
+const EMPTY_RECORD: LessonProgressRecord = {
+  introViewed: false,
+  storyViewed: false,
+  completedTaskIds: [],
+  completed: false,
+};
+
+export function loadProgress(): ProgressMap {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as ProgressMap;
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveProgress(map: ProgressMap): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function getLessonRecord(map: ProgressMap, lessonId: string): LessonProgressRecord {
+  return map[lessonId] ?? EMPTY_RECORD;
+}
+
+export function computeLessonPercent(record: LessonProgressRecord, totalTasks: number): number {
+  let score = 0;
+  if (record.introViewed) score += 20;
+  if (record.storyViewed) score += 20;
+  const taskRatio = totalTasks > 0 ? Math.min(1, record.completedTaskIds.length / totalTasks) : 0;
+  score += Math.round(taskRatio * 60);
+  if (record.completed) return 100;
+  return Math.min(99, score);
+}
