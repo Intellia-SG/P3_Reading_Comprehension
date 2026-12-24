@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface CS7OldTreeStoryProps {
   onNextPhase: () => void;
@@ -118,51 +119,7 @@ export const CS7OldTreeStory: React.FC<CS7OldTreeStoryProps> = ({ onNextPhase })
     });
   };
 
-  const renderTreeSvg = (id: number) => (
-    <svg viewBox="0 0 600 220" className="w-full" style={{ borderRadius: '18px', border: '2px solid #99f6e4', background: '#ecfeff' }}>
-      <rect width="600" height="165" fill="#bae6fd" />
-      <rect y="165" width="600" height="55" fill="#86efac" />
-
-      {/* Big Old Oak Tree */}
-      <rect x="260" y="75" width="84" height="100" rx="10" fill="#78350f" />
-      <ellipse cx="302" cy="64" rx="135" ry="52" fill="#15803d" />
-
-      {/* Holes in trunk */}
-      {id >= 2 && (
-        <g>
-          <circle cx="290" cy="112" r="10" fill="#291206" />
-          <circle cx="320" cy="134" r="12" fill="#291206" />
-          <circle cx="286" cy="148" r="8" fill="#291206" />
-        </g>
-      )}
-
-      {/* Singing birds */}
-      {id >= 3 && (
-        <text x="365" y="54" fontSize="24">🐦🎶</text>
-      )}
-
-      {/* Squirrel */}
-      {id >= 4 && (
-        <g transform="translate(335, 134)">
-          <g className="stage-bob">
-            <text x="0" y="6" fontSize="24">🐿️</text>
-          </g>
-        </g>
-      )}
-
-      {/* Two Friends on Left */}
-      <circle cx="115" cy="132" r="17" fill="#fed7aa" />
-      <rect x="100" y="149" width="30" height="36" rx="9" fill="#0f766e" />
-      <circle cx="160" cy="135" r="16" fill="#fed7aa" />
-      <rect x="146" y="151" width="28" height="34" rx="9" fill="#2563eb" />
-
-      {id === 5 && (
-        <text x="300" y="205" textAnchor="middle" fill="#065f46" fontWeight="800" fontSize="14">
-          🌿 A Safe Home for Birds, Squirrels &amp; Forest Wildlife!
-        </text>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="story-card animate-pop" style={{ maxWidth: '940px' }}>
@@ -240,7 +197,7 @@ export const CS7OldTreeStory: React.FC<CS7OldTreeStoryProps> = ({ onNextPhase })
 
       {/* Scene Display */}
       <div style={{ background: '#f8fafc', borderRadius: '20px', padding: '18px', border: '2px solid #e2e8f0', marginBottom: '18px' }}>
-        {renderTreeSvg(scene.id)}
+        <CartoonStoryFrame lessonId="cs7" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#0f766e" height={300} onClick={() => speech.speak(scene.narration)} />
 
         <div style={{ marginTop: '14px' }}>
           <span

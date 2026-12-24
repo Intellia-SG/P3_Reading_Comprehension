@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, Clock, Highlighter, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, Clock, Highlighter, RotateCcw, Search, Sparkles, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { sfx } from '../../../utils/sfx';
 
 interface CS7HighlighterHuntSimProps {
   completedTaskIds: string[];
@@ -142,6 +143,7 @@ export const CS7HighlighterHuntSim: React.FC<CS7HighlighterHuntSimProps> = ({
             type="button"
             className="btn-outline"
             onClick={() => {
+              sfx.tick();
               setTimerOn((t) => !t);
               setSecondsLeft(45);
             }}
@@ -251,7 +253,12 @@ export const CS7HighlighterHuntSim: React.FC<CS7HighlighterHuntSimProps> = ({
               <button
                 key={s.id}
                 type="button"
-                onClick={() => handleSentenceTap(s.id, s.isProof)}
+                className={stamped ? 'gm-highlighted-sweep' : picked ? 'gm-shake' : undefined}
+                onClick={() => {
+                  if (s.isProof) sfx.correct();
+                  else sfx.wrong();
+                  handleSentenceTap(s.id, s.isProof);
+                }}
                 style={{
                   textAlign: 'left',
                   padding: '13px 16px',
@@ -288,7 +295,7 @@ export const CS7HighlighterHuntSim: React.FC<CS7HighlighterHuntSimProps> = ({
                       fontWeight: 800,
                     }}
                   >
-                    ✓ PROVEN!
+                    <CheckCircle2 size={12} style={{ verticalAlign: '-2px', marginRight: '4px' }} />PROVEN!
                   </span>
                 )}
                 {s.text}
@@ -311,7 +318,7 @@ export const CS7HighlighterHuntSim: React.FC<CS7HighlighterHuntSimProps> = ({
             fontSize: '14.5px',
           }}
         >
-          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : '🔎 '}
+          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : <Search size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} />}
           {feedback.text}
         </div>
       )}

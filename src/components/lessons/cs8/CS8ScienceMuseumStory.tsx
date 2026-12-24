@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface CS8ScienceMuseumStoryProps {
   onNextPhase: () => void;
@@ -110,45 +111,7 @@ export const CS8ScienceMuseumStory: React.FC<CS8ScienceMuseumStoryProps> = ({ on
     });
   };
 
-  const renderMuseumSvg = (id: number) => (
-    <svg viewBox="0 0 600 220" className="w-full" style={{ borderRadius: '18px', border: '2px solid #c4b5fd', background: '#f5f3ff' }}>
-      <rect width="600" height="165" fill="#e0e7ff" />
-      <rect y="165" width="600" height="55" fill="#cbd5e1" />
-
-      {id === 1 && (
-        <g>
-          <rect x="130" y="96" width="230" height="72" rx="16" fill="#f59e0b" stroke="#b45309" strokeWidth="3" />
-          <rect x="155" y="110" width="44" height="24" rx="5" fill="#fef3c7" />
-          <rect x="215" y="110" width="44" height="24" rx="5" fill="#fef3c7" />
-          <rect x="275" y="110" width="44" height="24" rx="5" fill="#fef3c7" />
-          <circle cx="185" cy="170" r="14" fill="#1e293b" />
-          <circle cx="315" cy="170" r="14" fill="#1e293b" />
-          <text x="455" y="135" textAnchor="middle" fill="#4338ca" fontWeight="800" fontSize="16">🏛️ 10:00 AM</text>
-        </g>
-      )}
-      {id === 2 && (
-        <text x="300" y="130" textAnchor="middle" fontSize="72">🦕</text>
-      )}
-      {id === 3 && (
-        <text x="300" y="128" textAnchor="middle" fontSize="64">🚀 🪐 ✨</text>
-      )}
-      {id === 4 && (
-        <g>
-          <g transform="translate(300, 118)">
-            <g className="stage-bob">
-              <text x="0" y="12" textAnchor="middle" fontSize="70">🤖</text>
-            </g>
-          </g>
-          <text x="300" y="195" textAnchor="middle" fill="#5b21b6" fontWeight="800" fontSize="15">
-            “Beep! Ask me a science riddle!”
-          </text>
-        </g>
-      )}
-      {id === 5 && (
-        <text x="300" y="128" textAnchor="middle" fontSize="66">⭐ 🏅 ⭐</text>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="story-card animate-pop" style={{ maxWidth: '940px' }}>
@@ -225,7 +188,7 @@ export const CS8ScienceMuseumStory: React.FC<CS8ScienceMuseumStoryProps> = ({ on
       </div>
 
       <div style={{ background: '#f8fafc', borderRadius: '20px', padding: '18px', border: '2px solid #e2e8f0', marginBottom: '18px' }}>
-        {renderMuseumSvg(scene.id)}
+        <CartoonStoryFrame lessonId="cs8" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#6a3cf0" height={300} onClick={() => speech.speak(scene.narration)} />
 
         <div style={{ marginTop: '14px' }}>
           <span

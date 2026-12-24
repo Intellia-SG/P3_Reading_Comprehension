@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, FolderOpen, Lock, Pin, RotateCcw, Search, Sparkles, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { CaseClosedStampSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface CS6CaseClosedSimProps {
   completedTaskIds: string[];
@@ -206,8 +208,8 @@ export const CS6CaseClosedSim: React.FC<CS6CaseClosedSimProps> = ({
             boxShadow: '0 6px 14px rgba(0,0,0,0.18)',
           }}
         >
-          <div style={{ fontSize: '11.5px', fontWeight: 800, color: '#b45309', marginBottom: '4px' }}>
-            📁 CASE FILE · {activeCase.title.toUpperCase()}
+          <div style={{ fontSize: '11.5px', fontWeight: 800, color: '#b45309', marginBottom: '4px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <FolderOpen size={14} />CASE FILE · {activeCase.title.toUpperCase()}
           </div>
           <p style={{ margin: 0, fontSize: '16px', lineHeight: 1.7, fontWeight: 600 }}>{activeCase.passage}</p>
         </div>
@@ -226,7 +228,10 @@ export const CS6CaseClosedSim: React.FC<CS6CaseClosedSimProps> = ({
                 type="button"
                 draggable={!pinned}
                 onDragStart={(e) => e.dataTransfer.setData('text/plain', c.id)}
-                onClick={() => pinEvidence(c.id)}
+                onClick={() => {
+                  sfx.snap();
+                  pinEvidence(c.id);
+                }}
                 style={{
                   background: pinned ? '#fef08a' : '#ffffff',
                   color: '#451a03',
@@ -240,7 +245,7 @@ export const CS6CaseClosedSim: React.FC<CS6CaseClosedSimProps> = ({
                 }}
               >
                 <div style={{ fontSize: '24px', marginBottom: '4px' }}>{c.emoji}</div>
-                {pinned ? '📌 ' : ''}{c.label}
+                {pinned ? <Pin size={14} color="#dc2626" style={{ verticalAlign: '-2px', marginRight: '5px' }} /> : null}{c.label}
               </button>
             );
           })}
@@ -272,10 +277,15 @@ export const CS6CaseClosedSim: React.FC<CS6CaseClosedSimProps> = ({
             color: '#0f172a',
           }}
         >
-          <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '15px', marginBottom: '10px' }}>
-            {allPinned
-              ? '✅ Step 2: Select the Conclusion Badge Supported by ALL 3 Clues!'
-              : '🔒 Pin all 3 clue cards above (or drag them here) to unlock the Conclusion Badges!'}
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '10px' }}>
+            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '15px' }}>
+              {allPinned
+                ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><CheckCircle2 size={16} color="#16a34a" />Step 2: Select the Conclusion Badge Supported by ALL 3 Clues!</span>
+                : <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Lock size={15} />Pin all 3 clue cards above (or drag them here) to unlock the Conclusion Badges!</span>}
+            </div>
+            {pickedBadgeId && activeCase.conclusions.find((b) => b.id === pickedBadgeId)?.isCorrect && (
+              <CaseClosedStampSvg />
+            )}
           </div>
 
           <div style={{ display: 'grid', gap: '9px' }}>
@@ -306,7 +316,7 @@ export const CS6CaseClosedSim: React.FC<CS6CaseClosedSimProps> = ({
                     cursor: 'pointer',
                   }}
                 >
-                  🏅 {badge.text}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><Award size={17} color="#b45309" />{badge.text}</span>
                 </button>
               );
             })}
@@ -327,7 +337,7 @@ export const CS6CaseClosedSim: React.FC<CS6CaseClosedSimProps> = ({
             fontSize: '14.5px',
           }}
         >
-          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : '🔎 '}
+          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : <Search size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} />}
           {feedback.text}
         </div>
       )}

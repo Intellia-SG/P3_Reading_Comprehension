@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, Blocks, CheckCircle2, Hammer, HelpCircle, Lightbulb, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { sfx } from '../../../utils/sfx';
 
 interface CS8SentenceBrickBuilderSimProps {
   completedTaskIds: string[];
@@ -137,7 +138,7 @@ export const CS8SentenceBrickBuilderSim: React.FC<CS8SentenceBrickBuilderSimProp
                 cursor: 'pointer',
               }}
             >
-              {solved ? '✓ ' : '🧱 '}Workshop {lv.num}
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>{solved ? <CheckCircle2 size={14} /> : <Blocks size={14} />}Workshop {lv.num}</span>
             </button>
           );
         })}
@@ -154,11 +155,11 @@ export const CS8SentenceBrickBuilderSim: React.FC<CS8SentenceBrickBuilderSimProp
           marginBottom: '16px',
         }}
       >
-        <div style={{ fontSize: '12px', fontWeight: 800, color: '#ddd6fe', marginBottom: '4px' }}>
-          🏗️ {active.title.toUpperCase()}
+        <div style={{ fontSize: '12px', fontWeight: 800, color: '#ddd6fe', marginBottom: '4px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+          <Hammer size={14} />{active.title.toUpperCase()}
         </div>
-        <h3 style={{ margin: '0 0 14px', fontSize: '19.5px', fontWeight: 800 }}>
-          ❓ {active.question}
+        <h3 style={{ margin: '0 0 14px', fontSize: '19.5px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '7px' }}>
+          <HelpCircle size={20} color="#fde047" /><span>{active.question}</span>
         </h3>
 
         {/* Built Sentence Beam */}
@@ -185,20 +186,17 @@ export const CS8SentenceBrickBuilderSim: React.FC<CS8SentenceBrickBuilderSimProp
               <button
                 key={b}
                 type="button"
+                className="gm-brick-3d gm-brick-snap"
                 onClick={() => {
+                  sfx.pop();
                   setPlaced((prev) => prev.filter((item) => item !== b));
                   setFeedback(null);
                 }}
                 style={{
-                  padding: '9px 14px',
-                  borderRadius: '12px',
-                  border: '2px solid #22c55e',
+                  border: '2px solid #16a34a',
+                  borderBottomWidth: '5px',
                   background: '#dcfce7',
                   color: '#166534',
-                  fontFamily: 'var(--font-heading)',
-                  fontWeight: 800,
-                  fontSize: '14.5px',
-                  cursor: 'pointer',
                 }}
               >
                 {b}
@@ -209,8 +207,8 @@ export const CS8SentenceBrickBuilderSim: React.FC<CS8SentenceBrickBuilderSimProp
 
         {/* Available Bricks Tray */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
-          <span style={{ fontSize: '13px', fontWeight: 700, color: '#e9d5ff' }}>
-            🧱 Word Bricks Tray (Tap to snap into place):
+          <span style={{ fontSize: '13px', fontWeight: 700, color: '#e9d5ff', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <Blocks size={15} />Word Bricks Tray (Tap to snap into place):
           </span>
           <button
             type="button"
@@ -239,10 +237,18 @@ export const CS8SentenceBrickBuilderSim: React.FC<CS8SentenceBrickBuilderSimProp
             <button
               key={brick}
               type="button"
-              onClick={() => addBrick(brick)}
-              className="director-sticker"
+              onClick={() => {
+                sfx.snap();
+                addBrick(brick);
+              }}
+              className="gm-brick-3d"
+              style={{
+                background: 'linear-gradient(180deg, #ffffff 0%, #ede9fe 100%)',
+                color: '#2e1065',
+                borderColor: '#7c3aed',
+              }}
             >
-              <span>🧱</span>
+              <Blocks size={16} color="#7c3aed" />
               <span>{brick}</span>
             </button>
           ))}
@@ -262,7 +268,7 @@ export const CS8SentenceBrickBuilderSim: React.FC<CS8SentenceBrickBuilderSimProp
             fontSize: '14.5px',
           }}
         >
-          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : '💡 '}
+          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : <Lightbulb size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} />}
           {feedback.text}
         </div>
       )}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface CS6EmptyLunchboxStoryProps {
   onNextPhase: () => void;
@@ -125,52 +126,7 @@ export const CS6EmptyLunchboxStory: React.FC<CS6EmptyLunchboxStoryProps> = ({ on
     });
   };
 
-  const renderSceneSvg = (id: number) => (
-    <svg viewBox="0 0 600 220" className="w-full" style={{ borderRadius: '18px', border: '2px solid #fde68a', background: '#fffbeb' }}>
-      <rect width="600" height="160" fill="#fef3c7" />
-      <rect y="160" width="600" height="60" fill="#d97706" />
-
-      {/* School Bag */}
-      <rect x="70" y="96" width="90" height="72" rx="14" fill="#2563eb" />
-      <rect x="92" y="84" width="46" height="16" rx="6" fill="#1d4ed8" />
-
-      {/* Empty Lunchbox */}
-      {id >= 2 && (
-        <g>
-          <rect x="195" y="128" width="96" height="42" rx="8" fill="#dc2626" stroke="#7f1d1d" strokeWidth="3" />
-          <rect x="203" y="136" width="80" height="24" rx="4" fill="#fee2e2" />
-          <text x="243" y="152" textAnchor="middle" fill="#991b1b" fontWeight="800" fontSize="11">EMPTY!</text>
-        </g>
-      )}
-
-      {/* Golden Crumbs Trail */}
-      {id >= 3 &&
-        [312, 336, 362, 388, 412].map((cx, i) => (
-          <circle key={cx} cx={cx} cy={156 + (i % 2) * 4} r="4.5" fill="#b45309" />
-        ))}
-
-      {/* Smiling Little Brother Sam */}
-      {id >= 4 && (
-        <g transform="translate(475, 118)">
-          <g className="stage-bob">
-            <circle cx="0" cy="0" r="24" fill="#fed7aa" />
-            <path d="M-24 -6 Q0 -30 24 -6 Z" fill="#451a03" />
-            <circle cx="-8" cy="-2" r="3" fill="#0f172a" />
-            <circle cx="8" cy="-2" r="3" fill="#0f172a" />
-            <path d="M-10 8 Q0 18 10 8" fill="none" stroke="#0f172a" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="8" cy="12" r="2.5" fill="#d97706" />
-            <rect x="-20" y="24" width="40" height="36" rx="10" fill="#16a34a" />
-          </g>
-        </g>
-      )}
-
-      {id === 5 && (
-        <text x="300" y="48" textAnchor="middle" fill="#15803d" fontWeight="800" fontSize="18">
-          🎉 Case Solved: Sam Ate the Sandwich!
-        </text>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="story-card animate-pop" style={{ maxWidth: '940px' }}>
@@ -248,7 +204,7 @@ export const CS6EmptyLunchboxStory: React.FC<CS6EmptyLunchboxStoryProps> = ({ on
 
       {/* Scene Card */}
       <div style={{ background: '#f8fafc', borderRadius: '20px', padding: '18px', border: '2px solid #e2e8f0', marginBottom: '18px' }}>
-        {renderSceneSvg(scene.id)}
+        <CartoonStoryFrame lessonId="cs6" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#b45309" height={300} onClick={() => speech.speak(scene.narration)} />
 
         <div style={{ marginTop: '14px' }}>
           <span

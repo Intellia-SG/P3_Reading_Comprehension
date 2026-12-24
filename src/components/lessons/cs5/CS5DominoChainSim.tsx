@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, Play, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, Lightbulb, Play, RotateCcw, Sparkles, Square, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { DominoChainHeaderSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface CS5DominoChainSimProps {
   completedTaskIds: string[];
@@ -208,17 +210,25 @@ export const CS5DominoChainSim: React.FC<CS5DominoChainSimProps> = ({
           marginBottom: '16px',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
-          <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '14px', color: '#93c5fd' }}>
-            MATCHED PATHWAYS: {matchedIds.length}/{board.pairs.length}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
+            <DominoChainHeaderSvg toppled={chainStep >= 2} />
+            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '14px', color: '#93c5fd' }}>
+              MATCHED PATHWAYS: {matchedIds.length}/{board.pairs.length}
+            </div>
           </div>
 
           {allMatched && chainStep < 3 && (
             <button
               type="button"
-              className="btn-main"
-              onClick={launchChainReaction}
-              style={{ background: '#ea580c', borderColor: '#c2410c' }}
+              className="btn-main gm-brick-3d"
+              onClick={() => {
+                sfx.domino(0);
+                window.setTimeout(() => sfx.domino(2), 180);
+                window.setTimeout(() => sfx.domino(4), 360);
+                launchChainReaction();
+              }}
+              style={{ background: '#ea580c', borderColor: '#c2410c', color: '#fff' }}
             >
               <Play size={16} />
               <span>Tap First Domino · Launch Chain!</span>
@@ -229,8 +239,8 @@ export const CS5DominoChainSim: React.FC<CS5DominoChainSimProps> = ({
         {/* Two Columns: Blue Causes | Orange Effects */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '16px' }}>
           <div style={{ display: 'grid', gap: '10px' }}>
-            <div style={{ fontSize: '12px', fontWeight: 800, color: '#60a5fa', letterSpacing: '0.05em' }}>
-              🟦 BLUE TILES: CAUSES (WHY)
+            <div style={{ fontSize: '12px', fontWeight: 800, color: '#60a5fa', letterSpacing: '0.05em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <Square size={12} fill="#3b82f6" color="#60a5fa" />BLUE TILES: CAUSES (WHY)
             </div>
             {board.pairs.map((p, idx) => {
               const matched = matchedIds.includes(p.id);
@@ -269,8 +279,8 @@ export const CS5DominoChainSim: React.FC<CS5DominoChainSimProps> = ({
           </div>
 
           <div style={{ display: 'grid', gap: '10px' }}>
-            <div style={{ fontSize: '12px', fontWeight: 800, color: '#fb923c', letterSpacing: '0.05em' }}>
-              🟧 ORANGE TILES: EFFECTS (RESULT)
+            <div style={{ fontSize: '12px', fontWeight: 800, color: '#fb923c', letterSpacing: '0.05em', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <Square size={12} fill="#f97316" color="#fb923c" />ORANGE TILES: EFFECTS (RESULT)
             </div>
             {board.effectOrder.map((eid) => {
               const p = board.pairs.find((item) => item.id === eid)!;
@@ -287,11 +297,13 @@ export const CS5DominoChainSim: React.FC<CS5DominoChainSimProps> = ({
                     const causeId = e.dataTransfer.getData('text/plain');
                     if (causeId) setSelectedCauseId(causeId);
                     if (causeId === p.id) {
+                      sfx.snap();
                       const next = matchedIds.includes(p.id) ? matchedIds : [...matchedIds, p.id];
                       setMatchedIds(next);
                       setSelectedCauseId(null);
                       setFeedback({ ok: true, text: p.whyExplain });
                     } else if (causeId) {
+                      sfx.wrong();
                       setFeedback({ ok: false, text: 'Not a match—check whether that Cause produces this Effect!' });
                     }
                   }}
@@ -333,7 +345,7 @@ export const CS5DominoChainSim: React.FC<CS5DominoChainSimProps> = ({
               textAlign: 'center',
             }}
           >
-            🎉 DOMINO CHAIN COMPLETE! Cause 1 ➔ Effect 1 ➔ Cause 2 ➔ Effect 2 ➔ Cause 3 ➔ Effect 3!
+            <Sparkles size={16} style={{ verticalAlign: '-2px', marginRight: '6px' }} />DOMINO CHAIN COMPLETE! Cause 1 → Effect 1 → Cause 2 → Effect 2 → Cause 3 → Effect 3!
           </div>
         )}
       </div>
@@ -351,7 +363,7 @@ export const CS5DominoChainSim: React.FC<CS5DominoChainSimProps> = ({
             fontSize: '14.5px',
           }}
         >
-          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : '💡 '}
+          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : <Lightbulb size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} />}
           {feedback.text}
         </div>
       )}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface CS5FloodedPlaygroundStoryProps {
   onNextPhase: () => void;
@@ -124,54 +125,7 @@ export const CS5FloodedPlaygroundStory: React.FC<CS5FloodedPlaygroundStoryProps>
     });
   };
 
-  const renderSceneSvg = (id: number) => (
-    <svg viewBox="0 0 600 220" className="w-full" style={{ borderRadius: '18px', border: '2px solid #93c5fd', background: '#e0f2fe' }}>
-      <rect width="600" height="160" fill={id <= 3 ? '#475569' : id === 4 ? '#64748b' : '#7dd3fc'} />
-      <rect y="160" width="600" height="60" fill="#86efac" />
-
-      {/* School Building */}
-      <rect x="40" y="92" width="145" height="72" rx="6" fill="#fef3c7" stroke="#b45309" strokeWidth="3" />
-      <polygon points="32,92 112,52 192,92" fill="#dc2626" />
-      <rect x="96" y="128" width="32" height="36" fill="#92400e" />
-
-      {/* Dark Clouds for scenes 1-4 */}
-      {id <= 4 && (
-        <g>
-          <ellipse cx="260" cy="40" rx="70" ry="24" fill="#334155" />
-          <ellipse cx="420" cy="46" rx="85" ry="28" fill="#1e293b" />
-        </g>
-      )}
-
-      {/* Rain for scene 2 & 3 */}
-      {(id === 2 || id === 3) &&
-        [210, 265, 320, 380, 445, 510].map((x, idx) => (
-          <line key={x} x1={x} y1={72 + (idx % 2) * 18} x2={x - 10} y2={112 + (idx % 2) * 18} stroke="#93c5fd" strokeWidth="4" strokeLinecap="round" />
-        ))}
-
-      {/* Flooded Puddle for scenes 3 & 4 */}
-      {(id === 3 || id === 4) && (
-        <ellipse cx="400" cy="188" rx="155" ry="24" fill="#2563eb" opacity="0.65" />
-      )}
-
-      {/* Football Goal Post */}
-      <rect x="330" y="112" width="120" height="50" fill="none" stroke="#ffffff" strokeWidth="5" />
-
-      {id === 4 && (
-        <text x="390" y="142" textAnchor="middle" fill="#fef08a" fontWeight="800" fontSize="14">
-          ⛔ Too Wet for Football!
-        </text>
-      )}
-
-      {id === 5 && (
-        <g>
-          <circle cx="515" cy="48" r="24" fill="#fde047" />
-          <text x="390" y="140" textAnchor="middle" fill="#0f766e" fontWeight="800" fontSize="15">
-            ✨ Drain Clear · Water Away!
-          </text>
-        </g>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="story-card animate-pop" style={{ maxWidth: '940px' }}>
@@ -249,7 +203,7 @@ export const CS5FloodedPlaygroundStory: React.FC<CS5FloodedPlaygroundStoryProps>
 
       {/* Scene Card */}
       <div style={{ background: '#f8fafc', borderRadius: '20px', padding: '18px', border: '2px solid #e2e8f0', marginBottom: '18px' }}>
-        {renderSceneSvg(scene.id)}
+        <CartoonStoryFrame lessonId="cs5" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#1f5fbf" height={300} onClick={() => speech.speak(scene.narration)} />
 
         <div style={{ marginTop: '14px' }}>
           <span
