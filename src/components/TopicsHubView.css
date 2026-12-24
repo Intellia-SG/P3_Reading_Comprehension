@@ -1,0 +1,331 @@
+/* Page-scoped styles exclusively for the Main Topic Selection page (TopicsHubView) */
+
+.th-page {
+  background: #f7f7fa;
+  border-radius: 18px;
+  padding: 28px 24px 32px;
+  color: #25233a;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .th-page {
+    padding: 20px 14px 24px;
+    border-radius: 14px;
+  }
+}
+
+/* Header & Introduction Section */
+.th-intro {
+  background: #ffffff;
+  border: 1px solid #e8e6ef;
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 24px;
+}
+
+.th-intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0eef5;
+}
+
+.th-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid #e2e0eb;
+  background: #ffffff;
+  color: #46445c;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+
+.th-home-btn:hover {
+  border-color: #c8c4da;
+  background: #f9f8fc;
+  color: #25233a;
+}
+
+.th-top-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.th-total-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.th-total-label {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  color: #5b5970;
+  white-space: nowrap;
+}
+
+.th-total-label strong {
+  color: #25233a;
+  font-weight: 700;
+}
+
+.th-total-track {
+  width: 84px;
+  height: 5px;
+  border-radius: 999px;
+  background: #eceaf3;
+  overflow: hidden;
+}
+
+.th-total-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #7046d8;
+  transition: width 0.3s ease;
+}
+
+.th-listen-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid #e2e0eb;
+  background: #faf9fd;
+  color: #4c4668;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.th-listen-btn:hover {
+  border-color: #b9aedf;
+  background: #f2effb;
+  color: #7046d8;
+}
+
+.th-intro-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.th-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #25233a;
+  line-height: 1.25;
+}
+
+.th-subtitle {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #77758a;
+  max-width: 600px;
+}
+
+/* Three Equal-Height Main Topic Cards Grid */
+.th-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 960px) {
+  .th-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .th-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.th-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+  padding: 24px 22px 20px;
+  border-radius: 14px;
+  border: 1px solid #e8e6ef;
+  background: #ffffff;
+  color: #25233a;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 2px rgba(37, 35, 58, 0.03);
+}
+
+.th-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--th-accent, #7046d8);
+  box-shadow: 0 10px 26px -14px rgba(37, 35, 58, 0.16);
+}
+
+.th-card:focus-visible {
+  outline: 2px solid var(--th-accent, #7046d8);
+  outline-offset: 2px;
+}
+
+.th-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.th-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--th-accent-soft, #f3effc);
+  color: var(--th-accent, #7046d8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.th-topic-num {
+  font-family: var(--font-heading);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8c8aa0;
+}
+
+.th-card-title {
+  margin: 0 0 9px;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #25233a;
+  line-height: 1.3;
+}
+
+.th-card-desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6f6d84;
+  flex: 1;
+}
+
+.th-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #77758a;
+  margin-bottom: 9px;
+}
+
+.th-done-count {
+  font-family: var(--font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--th-accent, #7046d8);
+  white-space: nowrap;
+}
+
+.th-bar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #f0eef5;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.th-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--th-accent, #7046d8);
+  transition: width 0.3s ease;
+}
+
+.th-card-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 13px;
+  border-top: 1px solid #f0eef5;
+  font-family: var(--font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #25233a;
+  transition: color 0.16s ease;
+}
+
+.th-card:hover .th-card-action {
+  color: var(--th-accent, #7046d8);
+}
+
+.th-arrow {
+  color: #9e9cb0;
+  transition: transform 0.2s ease, color 0.16s ease;
+}
+
+.th-card:hover .th-arrow {
+  transform: translateX(4px);
+  color: var(--th-accent, #7046d8);
+}
+
+/* Subtle Bottom Student Guidance Panel */
+.th-guidance {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid #e8e6ef;
+  background: #f2f1f7;
+}
+
+.th-guidance-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.th-guidance-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #525066;
+  font-weight: 500;
+}
