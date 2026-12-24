@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, Bot, CheckCircle2, ClipboardList, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { RoboChefSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface NF4RoboChefSimProps {
   completedTaskIds: string[];
@@ -160,6 +162,7 @@ export const NF4RoboChefSim: React.FC<NF4RoboChefSimProps> = ({
     if (orderedStepIds.includes(step.id)) return;
     const expectedIndex = orderedStepIds.length;
     if (step.orderIndex === expectedIndex) {
+      sfx.snap();
       const next = [...orderedStepIds, step.id];
       setOrderedStepIds(next);
       const msg = next.length === mission.steps.length
@@ -168,6 +171,7 @@ export const NF4RoboChefSim: React.FC<NF4RoboChefSimProps> = ({
       setRobotBubble(msg);
       speech.speak(next.length === mission.steps.length ? 'Great order! Now help me perform Step 1!' : step.text);
     } else {
+      sfx.wrong();
       setShake(true);
       window.setTimeout(() => setShake(false), 380);
       const msg = `🤖 Beep-boop! Look for "${expectedIndex === 0 ? 'First' : expectedIndex === 1 ? 'Next' : 'Finally'}" to come next!`;
@@ -182,11 +186,14 @@ export const NF4RoboChefSim: React.FC<NF4RoboChefSimProps> = ({
     if (!item) return;
 
     if (item.id === currentStep.targetItemId) {
+      if (execStepIdx + 1 >= mission.steps.length) sfx.fanfare();
+      else sfx.correct();
       setRobotBubble(currentStep.robotReaction);
       speech.speak(currentStep.robotReaction);
       setSelectedItemId(null);
       setExecStepIdx((i) => i + 1);
     } else {
+      sfx.wobble();
       setShake(true);
       window.setTimeout(() => setShake(false), 380);
       setRobotBubble(item.funnyFail);
@@ -200,8 +207,8 @@ export const NF4RoboChefSim: React.FC<NF4RoboChefSimProps> = ({
       {/* HUD */}
       <div className="surface-card" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <span style={{ background: 'linear-gradient(135deg, #0f766e, #1f5fbf)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800 }}>
-            🤖 ROBO-CHEF FOLLOW-ALONG
+          <span style={{ background: 'linear-gradient(135deg, #0f766e, #1f5fbf)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+            <Bot size={16} />ROBO-CHEF FOLLOW-ALONG
           </span>
           <span className="eyebrow-pill" style={{ marginBottom: 0, color: '#0f766e', background: '#ccfbf1' }}>
             {mission.title}
@@ -276,8 +283,8 @@ export const NF4RoboChefSim: React.FC<NF4RoboChefSimProps> = ({
               <div className="eyebrow-pill" style={{ color: '#0f766e', background: '#ccfbf1' }}>
                 Part 2: Execute Step {execStepIdx + 1} of 3
               </div>
-              <div style={{ background: '#f0fdfa', border: '2px solid #0f766e', borderRadius: '14px', padding: '12px', fontSize: '16px', fontWeight: 800 }}>
-                📋 {currentStep.text}
+              <div style={{ background: '#f0fdfa', border: '2px solid #0f766e', borderRadius: '14px', padding: '12px', fontSize: '16px', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <ClipboardList size={18} color="#0f766e" style={{ flexShrink: 0 }} /><span>{currentStep.text}</span>
               </div>
               <p style={{ margin: 0, fontSize: '14.5px', color: 'var(--color-muted)' }}>
                 Drag the matching object into Robo-Chef’s workspace—or tap an object, then tap the workspace!
@@ -311,8 +318,8 @@ export const NF4RoboChefSim: React.FC<NF4RoboChefSimProps> = ({
             </>
           ) : (
             <div className="animate-pop">
-              <div className="eyebrow-pill" style={{ background: '#ecfdf5', color: '#1b7f3b' }}>
-                ✓ Creation Complete! Final Check
+              <div className="eyebrow-pill" style={{ background: '#ecfdf5', color: '#1b7f3b', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <CheckCircle2 size={13} />Creation Complete! Final Check
               </div>
               <h3 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '10px' }}>{mission.descQuestion.prompt}</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -389,9 +396,10 @@ export const NF4RoboChefSim: React.FC<NF4RoboChefSimProps> = ({
             cursor: selectedItemId ? 'pointer' : 'default',
           }}
         >
-          <div className="stage-bob" style={{ fontSize: '64px', lineHeight: 1.1 }}>
-            {allStepsExecuted ? mission.finalEmoji : '🤖'}
-          </div>
+          <RoboChefSvg
+            mode={allStepsExecuted ? 'done' : shake ? 'oops' : execStepIdx > 0 ? 'happy' : 'idle'}
+            creation={mission.num === 1 ? 'sandwich' : mission.num === 2 ? 'salad' : 'boat'}
+          />
           <h3 style={{ fontSize: '19px', fontWeight: 800, marginTop: '10px', color: allStepsExecuted ? '#14532d' : '#ffffff' }}>
             {allStepsExecuted
               ? `Ta-da! Finished ${mission.title.split('·')[1] ?? 'Creation'}!`

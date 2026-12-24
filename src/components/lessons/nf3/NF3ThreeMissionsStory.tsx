@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface NF3ThreeMissionsStoryProps {
   onNextPhase: () => void;
@@ -113,14 +114,7 @@ export const NF3ThreeMissionsStory: React.FC<NF3ThreeMissionsStoryProps> = ({ on
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', alignItems: 'center' }}>
-            <svg viewBox="0 0 300 180" className="w-full" style={{ borderRadius: '16px', background: '#0f172a' }}>
-              <circle cx="48" cy="90" r="28" fill="#FACC15" />
-              <circle cx="105" cy="90" r="9" fill="#94A3B8" />
-              <circle cx="148" cy="90" r="14" fill="#38BDF8" />
-              <circle cx="215" cy="90" r="22" fill="#F59E0B" />
-              <ellipse cx="215" cy="90" rx="36" ry="8" fill="none" stroke="#FDE047" strokeWidth="3" />
-              <circle cx="270" cy="90" r="11" fill="#60A5FA" />
-            </svg>
+            <CartoonStoryFrame lessonId="nf3" sceneId={2} badge="INFORM" accentColor="#0284c7" height={220} onClick={() => readText('inform')} />
 
             <div>
               <h3 style={{ fontSize: '21px', fontWeight: 800, marginBottom: '8px' }}>Planets &amp; Our Solar System</h3>
@@ -149,13 +143,7 @@ export const NF3ThreeMissionsStory: React.FC<NF3ThreeMissionsStoryProps> = ({ on
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', alignItems: 'center' }}>
-            <svg viewBox="0 0 300 180" className="w-full" style={{ borderRadius: '16px', background: '#FFFBEB', border: '2px solid #FBCFE8' }}>
-              <rect y="128" width="300" height="52" fill="#FDE68A" />
-              <text x="90" y="112" fontSize="62">🐰</text>
-              <rect x="96" y="28" width="44" height="32" rx="10" fill="#FFFFFF" stroke="#BE185D" strokeWidth="2.5" />
-              <text x="195" y="116" fontSize="48">🍲</text>
-              <text x="235" y="68" fontSize="28">🥕</text>
-            </svg>
+            <CartoonStoryFrame lessonId="nf3" sceneId={3} badge="ENTERTAIN" accentColor="#be185d" height={220} onClick={() => readText('entertain')} />
 
             <div>
               <h3 style={{ fontSize: '21px', fontWeight: 800, marginBottom: '8px' }}>Chef Cottontail’s Carrot Soup</h3>
@@ -183,7 +171,9 @@ export const NF3ThreeMissionsStory: React.FC<NF3ThreeMissionsStoryProps> = ({ on
             </button>
           </div>
 
-          <div style={{ fontSize: '48px', marginBottom: '6px' }}>🧹✨🏫</div>
+          <div style={{ maxWidth: '460px', margin: '0 auto 12px' }}>
+            <CartoonStoryFrame lessonId="nf3" sceneId={4} badge="PERSUADE" accentColor="#b45309" height={190} moodOverride="garden" onClick={() => readText('persuade')} />
+          </div>
           <h3 style={{ fontSize: '26px', fontWeight: 800, color: '#78350f', marginBottom: '8px' }}>
             KEEP OUR SCHOOL SPARKLING CLEAN!
           </h3>

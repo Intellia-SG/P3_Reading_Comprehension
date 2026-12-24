@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, Flame, Pause, Play, RotateCcw, Sparkles, Timer, Volume2, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, BarChart3, BookOpen, Compass, Flame, Megaphone, Package, Pause, Play, RotateCcw, Sparkles, Theater, Timer, Volume2, Zap } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { PurposePortalSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface NF3MissionSpinnerSimProps {
   completedTaskIds: string[];
@@ -118,6 +120,7 @@ export const NF3MissionSpinnerSim: React.FC<NF3MissionSpinnerSimProps> = ({
 
       const nextIdx = snippetIdx + 1;
       if (nextIdx >= levelSnippets.length) {
+        sfx.fanfare();
         onTaskSolved(levelTaskId);
         const msg = `🎉 Level ${level} Cleared! Ready for ${level < 3 ? `Level ${level + 1}` : 'your Mission Report'}!`;
         setFeedback({ ok: true, msg });
@@ -129,10 +132,12 @@ export const NF3MissionSpinnerSim: React.FC<NF3MissionSpinnerSimProps> = ({
           setSnippetIdx(nextIdx); // triggers end report
         }
       } else {
+        sfx.combo(nextCombo);
         setSnippetIdx(nextIdx);
         setFeedback({ ok: true, msg: `✨ Portal ${chosenPortal.toUpperCase()}! ${nextCombo >= 2 ? `${nextCombo}x Combo!` : 'Fast sorting!'}` });
       }
     } else {
+      sfx.wrong();
       setCombo(0);
       setMistakes((m) => m + 1);
       setPaused(true);
@@ -146,8 +151,8 @@ export const NF3MissionSpinnerSim: React.FC<NF3MissionSpinnerSimProps> = ({
       {/* Arcade HUD */}
       <div className="surface-card" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <span style={{ background: 'linear-gradient(135deg, #1f5fbf, #be185d)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800 }}>
-            🌀 AUTHOR’S MISSION SPINNER
+          <span style={{ background: 'linear-gradient(135deg, #1f5fbf, #be185d)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+            <Compass size={16} />AUTHOR’S MISSION SPINNER
           </span>
           <span className="eyebrow-pill" style={{ marginBottom: 0, color: '#1f5fbf', background: '#dbeafe' }}>
             Level {level} / 3 {level === 1 ? '(Pictures)' : level === 2 ? '(Text Only)' : '(Fast Mixed)'}
@@ -225,8 +230,8 @@ export const NF3MissionSpinnerSim: React.FC<NF3MissionSpinnerSimProps> = ({
           {/* Moving Conveyor Track */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: '8px' }}>
-              <span>📦 Card {snippetIdx + 1} of {levelSnippets.length} — Drag or tap a portal below!</span>
-              <span>{paused ? '⏸️ PAUSED' : '⚡ MOVING'}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Package size={15} />Card {snippetIdx + 1} of {levelSnippets.length} — Drag or tap a portal below!</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>{paused ? <><Pause size={13} />PAUSED</> : <><Zap size={13} />MOVING</>}</span>
             </div>
 
             <div
@@ -274,9 +279,10 @@ export const NF3MissionSpinnerSim: React.FC<NF3MissionSpinnerSimProps> = ({
                 </button>
               </div>
             </div>
+            <div className={`gm-conveyor-track ${paused ? 'gm-conveyor-track--paused' : ''}`} style={{ marginTop: '8px' }} aria-hidden="true" />
           </div>
 
-          {/* 3 Glowing Drop/Tap Portals */}
+          {/* 3 Glowing Spinning Vortex Drop/Tap Portals */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '12px' }}>
             {PORTALS.map((portal) => {
               const glowing = glowPortal === portal.id;
@@ -299,13 +305,13 @@ export const NF3MissionSpinnerSim: React.FC<NF3MissionSpinnerSimProps> = ({
                     color: '#ffffff',
                     textAlign: 'center',
                     transition: 'all 0.18s ease',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
                   }}
                 >
-                  <div style={{ fontSize: '30px', marginBottom: '4px' }}>{portal.emoji}</div>
-                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: '17px', fontWeight: 800 }}>
-                    {portal.label}
-                  </div>
-                  <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>Drop or Tap Portal</div>
+                  <PurposePortalSvg color={glowing ? '#4ade80' : portal.color} emoji={portal.emoji} label={portal.label} />
+                  <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '4px' }}>Drop or Tap Portal</div>
                 </button>
               );
             })}
@@ -313,12 +319,12 @@ export const NF3MissionSpinnerSim: React.FC<NF3MissionSpinnerSimProps> = ({
         </div>
       ) : (
         <div className="surface-card animate-pop" style={{ padding: '22px', background: '#f0f9ff', border: '2.5px solid #38bdf8' }}>
-          <h3 style={{ fontSize: '21px', fontWeight: 800, marginBottom: '10px' }}>📊 End-of-Game Mission Report</h3>
+          <h3 style={{ fontSize: '21px', fontWeight: 800, marginBottom: '10px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}><BarChart3 size={22} color="#1f5fbf" />End-of-Game Mission Report</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px' }}>
-            <div className="concept-chip-card"><strong>📘 Inform Sorted:</strong> {sortedCounts.inform}</div>
-            <div className="concept-chip-card"><strong>🎭 Entertain Sorted:</strong> {sortedCounts.entertain}</div>
-            <div className="concept-chip-card"><strong>📣 Persuade Sorted:</strong> {sortedCounts.persuade}</div>
-            <div className="concept-chip-card"><strong>⚡ Total Score:</strong> {score} ({mistakes} hints used)</div>
+            <div className="concept-chip-card"><strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><BookOpen size={15} color="#0284c7" />Inform Sorted:</strong> {sortedCounts.inform}</div>
+            <div className="concept-chip-card"><strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Theater size={15} color="#be185d" />Entertain Sorted:</strong> {sortedCounts.entertain}</div>
+            <div className="concept-chip-card"><strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Megaphone size={15} color="#b45309" />Persuade Sorted:</strong> {sortedCounts.persuade}</div>
+            <div className="concept-chip-card"><strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Zap size={15} color="#16a34a" />Total Score:</strong> {score} ({mistakes} hints used)</div>
           </div>
         </div>
       )}

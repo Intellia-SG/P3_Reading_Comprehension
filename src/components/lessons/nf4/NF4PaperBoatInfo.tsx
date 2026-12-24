@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface NF4PaperBoatInfoProps {
   onNextPhase: () => void;
@@ -114,56 +115,7 @@ export const NF4PaperBoatInfo: React.FC<NF4PaperBoatInfoProps> = ({ onNextPhase 
     });
   };
 
-  const renderBoatStepSvg = (id: number) => (
-    <svg viewBox="0 0 600 240" className="w-full" style={{ borderRadius: '18px', border: '2px solid #99f6e4', background: '#ECFEFF' }}>
-      <rect width="600" height="240" fill="#ECFEFF" />
-      <path d="M0 190 Q150 175 300 190 T600 190 L600 240 L0 240 Z" fill="#38BDF8" opacity="0.45" />
-      {id === 1 && (
-        <g transform="translate(195, 42)">
-          <rect width="210" height="136" rx="8" fill="#38BDF8" stroke="#0369A1" strokeWidth="3.5" />
-          <text x="105" y="164" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800" fill="#0369A1">
-            Rectangular Blue Paper
-          </text>
-        </g>
-      )}
-      {id === 2 && (
-        <g transform="translate(195, 64)">
-          <rect width="210" height="84" rx="8" fill="#38BDF8" stroke="#0369A1" strokeWidth="3.5" />
-          <line x1="0" y1="4" x2="210" y2="4" stroke="#0284C7" strokeWidth="5" />
-          <text x="105" y="114" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800" fill="#0369A1">
-            Folded Neatly in Half
-          </text>
-        </g>
-      )}
-      {id === 3 && (
-        <g transform="translate(195, 34)">
-          <polygon points="105,14 14,114 196,114" fill="#38BDF8" stroke="#0369A1" strokeWidth="3.5" />
-          <rect x="14" y="114" width="182" height="24" fill="#7DD3FC" stroke="#0369A1" strokeWidth="2.5" />
-          <text x="105" y="164" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800" fill="#0369A1">
-            Top Corners Folded to Centre
-          </text>
-        </g>
-      )}
-      {id === 4 && (
-        <g transform="translate(185, 36)">
-          <polygon points="115,12 28,108 202,108" fill="#38BDF8" stroke="#0369A1" strokeWidth="3.5" />
-          <rect x="12" y="104" width="206" height="28" rx="6" fill="#0284C7" stroke="#0369A1" strokeWidth="3" />
-          <text x="115" y="158" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800" fill="#0369A1">
-            Bottom Edges Folded Up (Hat Shape)
-          </text>
-        </g>
-      )}
-      {id === 5 && (
-        <g transform="translate(185, 38)" className="stage-bob">
-          <polygon points="115,10 68,112 162,112" fill="#7DD3FC" stroke="#0369A1" strokeWidth="3.5" />
-          <polygon points="18,112 212,112 170,156 60,156" fill="#38BDF8" stroke="#0369A1" strokeWidth="3.5" />
-          <text x="115" y="182" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="14" fontWeight="800" fill="#0F766E">
-            ⛵ Bright Blue Paper Boat Floating on Water!
-          </text>
-        </g>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="animate-pop" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -222,7 +174,7 @@ export const NF4PaperBoatInfo: React.FC<NF4PaperBoatInfoProps> = ({ onNextPhase 
         </div>
 
         <div key={scene.id} className="animate-pop">
-          {renderBoatStepSvg(scene.id)}
+          <CartoonStoryFrame lessonId="nf4" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#0284c7" height={300} onClick={() => speech.speak(scene.narration)} />
           <div style={{ marginTop: '14px', background: '#ffffff', borderRadius: '18px', border: '2px solid #0f766e', padding: '16px 18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
               <h3 style={{ fontSize: '20px', fontWeight: 800 }}>{scene.title}</h3>

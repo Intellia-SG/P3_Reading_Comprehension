@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, HardHat, Lightbulb, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, Blocks, BookOpen, CheckCircle2, HardHat, Home, Lightbulb, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { FactTempleSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface NF2FactBridgeSimProps {
   completedTaskIds: string[];
@@ -186,15 +188,15 @@ export const NF2FactBridgeSim: React.FC<NF2FactBridgeSimProps> = ({
 
       {showHint && (
         <div className="cream-clue-box animate-pop" style={{ margin: 0, padding: '12px 14px' }}>
-          <strong>💡 Pip’s Hint:</strong> {ch.hint}
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Lightbulb size={15} />Pip’s Hint:</strong> {ch.hint}
         </div>
       )}
 
       {/* Passage */}
       <div className="reading-paper-card">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
-          <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', textTransform: 'uppercase' }}>
-            📖 {ch.title}
+          <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <BookOpen size={14} />{ch.title}
           </span>
           <button type="button" className="btn-listen" onClick={() => speech.speak(`${ch.mainFactRoof}. ${ch.passage}`)}>
             <Volume2 size={15} />
@@ -209,7 +211,7 @@ export const NF2FactBridgeSim: React.FC<NF2FactBridgeSimProps> = ({
         {/* Left: Brick Palette */}
         <div className="sim-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <h3 style={{ fontSize: '18px', fontWeight: 800 }}>🧱 Supporting-Detail Bricks</h3>
+            <h3 style={{ fontSize: '18px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '7px' }}><Blocks size={19} color="#1b7f3b" />Supporting-Detail Bricks</h3>
             <button type="button" className="btn-outline" style={{ minHeight: '34px', padding: '3px 10px', fontSize: '12.5px' }} onClick={() => switchChallenge(challengeIdx)}>
               <RotateCcw size={13} />
               <span>Reset</span>
@@ -253,15 +255,21 @@ export const NF2FactBridgeSim: React.FC<NF2FactBridgeSimProps> = ({
 
         {/* Right: Bridge Roof & Pillars Dropzone */}
         <div
-          className={`sim-card ${wobbleState ? 'shake-hint' : ''}`}
+          className={`sim-card ${wobbleState ? 'gm-wobble' : ''}`}
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault();
             const id = e.dataTransfer.getData('text/plain') || selectedBrickId;
-            if (id) tryPlaceBrick(id);
+            if (id) {
+              sfx.snap();
+              tryPlaceBrick(id);
+            }
           }}
           onClick={() => {
-            if (selectedBrickId) tryPlaceBrick(selectedBrickId);
+            if (selectedBrickId) {
+              sfx.snap();
+              tryPlaceBrick(selectedBrickId);
+            }
           }}
           style={{
             background: stable
@@ -273,10 +281,15 @@ export const NF2FactBridgeSim: React.FC<NF2FactBridgeSimProps> = ({
             flexDirection: 'column',
             justifyContent: 'space-between',
             minHeight: '280px',
-            transition: 'transform 0.2s ease',
-            transform: wobbleState ? 'rotate(-2deg)' : undefined,
+            gap: '12px',
           }}
         >
+          <FactTempleSvg
+            roofText={ch.mainFactRoof}
+            placedCount={stackedIds.length}
+            targetCount={requiredBricks.length}
+            wobbling={wobbleState}
+          />
           {/* Main Fact Roof */}
           <div
             style={{
@@ -288,8 +301,8 @@ export const NF2FactBridgeSim: React.FC<NF2FactBridgeSimProps> = ({
               border: '3px solid #14532d',
             }}
           >
-            <div style={{ fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: 800, color: '#bbf7d0' }}>
-              🏠 MAIN FACT ROOF ({stackedIds.length}/{requiredBricks.length} BRICKS)
+            <div style={{ fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: 800, color: '#bbf7d0', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <Home size={13} />MAIN FACT ROOF ({stackedIds.length}/{requiredBricks.length} BRICKS)
             </div>
             <div style={{ fontFamily: 'var(--font-heading)', fontSize: '17.5px', fontWeight: 800, marginTop: '2px' }}>
               “{ch.mainFactRoof}”
@@ -347,7 +360,7 @@ export const NF2FactBridgeSim: React.FC<NF2FactBridgeSimProps> = ({
           {stable && (
             <div className="animate-pop" style={{ background: '#ffffff', border: '2px solid #86efac', borderRadius: '14px', padding: '12px' }}>
               <div style={{ fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, color: '#1b7f3b', marginBottom: '6px' }}>
-                ✓ Why Each Supporting Detail Belongs:
+                <CheckCircle2 size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />Why Each Supporting Detail Belongs:
               </div>
               {requiredBricks.map((rb) => (
                 <div key={rb.id} style={{ fontSize: '13.5px', marginBottom: '3px' }}>

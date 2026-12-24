@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface NF1UnderTheSeaInfoProps {
   onNextPhase: () => void;
@@ -149,57 +150,7 @@ export const NF1UnderTheSeaInfo: React.FC<NF1UnderTheSeaInfoProps> = ({ onNextPh
     });
   };
 
-  const renderOceanSceneSvg = (id: number) => (
-    <svg viewBox="0 0 640 270" className="w-full" style={{ borderRadius: '18px', border: '2px solid #99f6e4', background: '#0284c7' }}>
-      <defs>
-        <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={id === 1 ? '#0EA5E9' : '#0284C7'} />
-          <stop offset="100%" stopColor="#0F766E" />
-        </linearGradient>
-      </defs>
-      <rect width="640" height="270" fill="url(#seaGrad)" />
-      <path d="M0 222 Q160 205 320 222 T640 214 L640 270 L0 270 Z" fill="#FDE68A" />
-      {/* Seagrass */}
-      {[75, 95, 520, 545].map((sx) => (
-        <path key={sx} d={`M${sx} 232 Q${sx - 12} 180 ${sx + 5} 145 Q${sx + 16} 185 ${sx + 8} 232 Z`} fill="#10B981" />
-      ))}
-
-      {/* Coral Reef */}
-      {(id === 2 || id >= 4) && (
-        <g transform="translate(225, 165)">
-          <circle cx="30" cy="40" r="24" fill="#F43F5E" />
-          <circle cx="62" cy="34" r="28" fill="#FB923C" />
-          <circle cx="96" cy="44" r="22" fill="#A855F7" />
-        </g>
-      )}
-
-      {/* Sea Creatures */}
-      {(id === 1 || id >= 3) && (
-        <g transform="translate(115, 76)" className="stage-bob">
-          <ellipse cx="52" cy="32" rx="36" ry="22" fill="#15803D" stroke="#BBF7D0" strokeWidth="2.5" />
-          <circle cx="92" cy="28" r="12" fill="#22C55E" />
-          <text x="40" y="72" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="11.5" fontWeight="800" fill="#FFFFFF">Sea Turtle</text>
-        </g>
-      )}
-
-      {id >= 3 && (
-        <>
-          <g transform="translate(410, 62)" className="stage-bob">
-            <text x="0" y="38" fontSize="46">🐬</text>
-            <text x="-4" y="64" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="11.5" fontWeight="800" fill="#FFFFFF">Dolphin</text>
-          </g>
-          <g transform="translate(290, 120)">
-            <text x="0" y="32" fontSize="34">🐠</text>
-            <text x="-12" y="54" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="11" fontWeight="800" fill="#FFFFFF">Clownfish</text>
-          </g>
-          <g transform="translate(475, 160)">
-            <text x="0" y="36" fontSize="40">🐙</text>
-            <text x="-4" y="58" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="11.5" fontWeight="800" fill="#FFFFFF">Octopus</text>
-          </g>
-        </>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="animate-pop" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -258,7 +209,7 @@ export const NF1UnderTheSeaInfo: React.FC<NF1UnderTheSeaInfoProps> = ({ onNextPh
         </div>
 
         <div key={scene.id} className="animate-pop">
-          {renderOceanSceneSvg(scene.id)}
+          <CartoonStoryFrame lessonId="nf1" sceneId={scene.id} badge={scene.badge} title={scene.heading} accentColor="#0f766e" height={300} onClick={() => speech.speak(scene.narration)} />
 
           <div style={{ marginTop: '14px', background: '#ffffff', borderRadius: '18px', border: '2px solid #0f766e', padding: '16px 18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>

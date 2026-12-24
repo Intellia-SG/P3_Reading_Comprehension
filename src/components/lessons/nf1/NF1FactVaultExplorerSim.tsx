@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, Lightbulb, Lock, LockOpen, Sparkles, Star, Volume2, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, BookOpen, CheckCircle2, Coins, Landmark, Lightbulb, Lock, LockOpen, Search, Sparkles, Star, Volume2, Zap } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { FactVaultBannerSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface NF1FactVaultExplorerSimProps {
   completedTaskIds: string[];
@@ -165,8 +167,8 @@ export const NF1FactVaultExplorerSim: React.FC<NF1FactVaultExplorerSimProps> = (
       {/* Underwater Research Vault HUD */}
       <div className="surface-card" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <span style={{ background: 'linear-gradient(135deg, #0f766e, #1f5fbf)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800 }}>
-            🏛️ FACT VAULT BUILDER: EXPLORER MODE
+          <span style={{ background: 'linear-gradient(135deg, #0f766e, #1f5fbf)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+            <Landmark size={16} />FACT VAULT BUILDER: EXPLORER MODE
           </span>
           <span className="eyebrow-pill" style={{ marginBottom: 0, color: '#0f766e', background: '#ccfbf1' }}>
             {chamber.name}
@@ -190,6 +192,7 @@ export const NF1FactVaultExplorerSim: React.FC<NF1FactVaultExplorerSimProps> = (
       </div>
 
       {/* Chamber Selector */}
+      <FactVaultBannerSvg progressPct={Math.round((chambersUnlocked / 3) * 100)} />
       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
         {CHAMBERS.map((c, idx) => {
           const done = completedTaskIds.includes(c.taskId);
@@ -206,7 +209,7 @@ export const NF1FactVaultExplorerSim: React.FC<NF1FactVaultExplorerSimProps> = (
               }}
               onClick={() => switchChamber(idx)}
             >
-              {done ? `🔓 Chamber ${c.chamberNum}` : `🔒 Chamber ${c.chamberNum}`}
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>{done ? <LockOpen size={14} /> : <Lock size={14} />}Chamber {c.chamberNum}</span>
             </button>
           );
         })}
@@ -214,7 +217,7 @@ export const NF1FactVaultExplorerSim: React.FC<NF1FactVaultExplorerSimProps> = (
 
       {showHint && (
         <div className="cream-clue-box animate-pop" style={{ margin: 0, padding: '12px 14px' }}>
-          <strong>💡 Pip’s Hint:</strong> {chamber.hint}
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Lightbulb size={15} />Pip’s Hint:</strong> {chamber.hint}
         </div>
       )}
 
@@ -222,8 +225,8 @@ export const NF1FactVaultExplorerSim: React.FC<NF1FactVaultExplorerSimProps> = (
       <div className="reading-paper-card">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
           <div>
-            <span style={{ fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: 800, color: '#0f766e', textTransform: 'uppercase' }}>
-              📘 HEADING
+            <span style={{ fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: 800, color: '#0f766e', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <BookOpen size={13} />HEADING
             </span>
             <h3 style={{ fontSize: '20px', fontWeight: 800 }}>{chamber.heading}</h3>
           </div>
@@ -236,8 +239,8 @@ export const NF1FactVaultExplorerSim: React.FC<NF1FactVaultExplorerSimProps> = (
         <p style={{ margin: '0 0 14px', fontSize: '17px', lineHeight: 1.58 }}>{chamber.passage}</p>
 
         {/* Flip Cards */}
-        <div style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', marginBottom: '8px' }}>
-          🔍 Tap Objects to Flip Information Cards:
+        <div style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', marginBottom: '8px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <Search size={14} />Tap Objects to Flip Information Cards:
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '10px' }}>
           {chamber.exploreObjects.map((obj) => {
@@ -276,7 +279,7 @@ export const NF1FactVaultExplorerSim: React.FC<NF1FactVaultExplorerSimProps> = (
       <div className="sim-split-grid">
         {/* Left: Fact Token Tray */}
         <div className="sim-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: 800 }}>🪙 Collect 3 Real Facts from the Passage</h3>
+          <h3 style={{ fontSize: '18px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '7px' }}><Coins size={19} color="#d97706" />Collect 3 Real Facts from the Passage</h3>
           <p style={{ margin: 0, fontSize: '14.5px', color: 'var(--color-muted)' }}>
             Tap only true facts supported by this chamber’s passage to place them into the Discovery Vault!
           </p>
@@ -291,11 +294,13 @@ export const NF1FactVaultExplorerSim: React.FC<NF1FactVaultExplorerSimProps> = (
                 className={`btn-option ${inVault ? 'btn-option--correct' : ''}`}
                 onClick={() => {
                   if (tok.isRealFromPassage) {
+                    sfx.correct();
                     setVaultTokenIds((p) => [...p, tok.id]);
                     setScore((s) => s + 25);
                     setFeedback({ ok: true, msg: `🪙 Fact Token Collected: "${tok.text}"` });
                     speech.speak(`Fact collected! ${tok.text}`);
                   } else {
+                    sfx.wrong();
                     setFeedback({ ok: false, msg: tok.wrongReason });
                     speech.speak(tok.wrongReason);
                   }

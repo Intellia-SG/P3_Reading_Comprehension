@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface NF2HowPlantsGrowInfoProps {
   onNextPhase: () => void;
@@ -134,55 +135,7 @@ export const NF2HowPlantsGrowInfo: React.FC<NF2HowPlantsGrowInfoProps> = ({ onNe
     });
   };
 
-  const renderPlantStageSvg = (id: number) => (
-    <svg viewBox="0 0 640 270" className="w-full" style={{ borderRadius: '18px', border: '2px solid #86efac', background: '#F0FDF4' }}>
-      <rect width="640" height="270" fill="#E0F2FE" />
-      <circle cx="545" cy="56" r="32" fill="#FACC15" />
-      {[490, 515, 575].map((rx) => (
-        <line key={rx} x1={rx} y1="88" x2={rx - 18} y2="112" stroke="#FDE047" strokeWidth="3.5" strokeLinecap="round" />
-      ))}
-      <rect y="185" width="640" height="85" fill="#78350F" />
-
-      {/* Seed */}
-      <ellipse cx="320" cy="212" rx="14" ry="9" fill="#D97706" stroke="#FEF3C7" strokeWidth="2" />
-
-      {/* Roots (Stage 2+) */}
-      {id >= 2 && (
-        <g stroke="#FDE68A" strokeWidth="3.5" strokeLinecap="round" fill="none">
-          <path d="M320 220 Q312 242 296 254" />
-          <path d="M320 220 Q328 244 345 256" />
-          <path d="M320 220 L320 260" />
-        </g>
-      )}
-
-      {/* Shoot / Stem (Stage 3+) */}
-      {id >= 3 && (
-        <path
-          d={id === 5 ? 'M320 205 Q332 135 362 84' : id === 4 ? 'M320 205 L320 112' : 'M320 205 L320 156'}
-          stroke="#15803D"
-          strokeWidth="8"
-          strokeLinecap="round"
-          fill="none"
-        />
-      )}
-
-      {/* Leaves (Stage 4+) */}
-      {id >= 4 && (
-        <>
-          <ellipse cx="298" cy="146" rx="22" ry="11" fill="#22C55E" transform="rotate(-22 298 146)" />
-          <ellipse cx={id === 5 ? 364 : 344} cy="128" rx="22" ry="11" fill="#22C55E" transform={`rotate(22 ${id === 5 ? 364 : 344} 128)`} />
-        </>
-      )}
-
-      {/* Blooming Flower facing sun (Stage 5) */}
-      {id === 5 && (
-        <g transform="translate(362, 82)">
-          <circle cx="0" cy="0" r="24" fill="#F43F5E" />
-          <circle cx="0" cy="0" r="10" fill="#FDE047" />
-        </g>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="animate-pop" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -241,7 +194,7 @@ export const NF2HowPlantsGrowInfo: React.FC<NF2HowPlantsGrowInfoProps> = ({ onNe
         </div>
 
         <div key={stage.id} className="animate-pop">
-          {renderPlantStageSvg(stage.id)}
+          <CartoonStoryFrame lessonId="nf2" sceneId={stage.id} badge={stage.badge} title={stage.heading} accentColor="#15803d" height={300} onClick={() => speech.speak(stage.narration)} />
           <div style={{ marginTop: '14px', background: '#ffffff', borderRadius: '18px', border: '2px solid #1b7f3b', padding: '16px 18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
               <h3 style={{ fontSize: '21px', fontWeight: 800 }}>{stage.heading}</h3>
