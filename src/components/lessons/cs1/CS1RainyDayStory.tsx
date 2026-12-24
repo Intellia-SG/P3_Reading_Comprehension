@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Eye, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface CS1RainyDayStoryProps {
   onNextPhase: () => void;
@@ -132,129 +133,7 @@ export const CS1RainyDayStory: React.FC<CS1RainyDayStoryProps> = ({ onNextPhase 
     });
   };
 
-  const renderRainySceneSvg = (id: number) => (
-    <svg viewBox="0 0 600 230" className="w-full" style={{ borderRadius: '18px', border: '2px solid #93c5fd', background: '#0f172a' }}>
-      {/* Sky */}
-      <rect width="600" height="175" fill={id === 1 ? '#334155' : id <= 4 ? '#1e293b' : '#2563eb'} />
-      {/* Wet pavement */}
-      <rect y="175" width="600" height="55" fill="#475569" />
-      <ellipse cx="180" cy="204" rx="58" ry="10" fill="#60a5fa" opacity={id >= 2 ? 0.45 : 0.1} />
-      <ellipse cx="420" cy="206" rx="70" ry="11" fill="#60a5fa" opacity={id >= 2 ? 0.45 : 0.1} />
-
-      {/* Dark Clouds */}
-      <g>
-        <ellipse cx="145" cy="48" rx="64" ry="24" fill="#64748b" />
-        <ellipse cx="290" cy="38" rx="82" ry="28" fill="#475569" />
-        <ellipse cx="455" cy="48" rx="68" ry="24" fill="#64748b" />
-      </g>
-
-      {/* Raindrops for scenes 2-5 */}
-      {id >= 2 &&
-        [95, 150, 210, 275, 340, 410, 475, 530].map((rx, idx) => (
-          <line
-            key={rx}
-            x1={rx}
-            y1={76 + (idx % 2) * 18}
-            x2={rx - 10}
-            y2={106 + (idx % 2) * 18}
-            stroke="#93c5fd"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        ))}
-
-      {/* Scene 1: Bedroom Window + Tom looking out */}
-      {id === 1 && (
-        <g>
-          <rect x="200" y="68" width="200" height="118" rx="12" fill="#1e3a8a" stroke="#f8fafc" strokeWidth="8" />
-          <line x1="300" y1="68" x2="300" y2="186" stroke="#f8fafc" strokeWidth="6" />
-          <line x1="200" y1="127" x2="400" y2="127" stroke="#f8fafc" strokeWidth="6" />
-          <g transform="translate(262, 128)">
-            <g className="stage-bob">
-              <circle cx="0" cy="0" r="22" fill="#fed7aa" />
-              <path d="M-22 -4 Q0 -28 22 -4 Z" fill="#1e293b" />
-              <circle cx="-7" cy="2" r="3" fill="#0f172a" />
-              <circle cx="7" cy="2" r="3" fill="#0f172a" />
-              <rect x="-18" y="22" width="36" height="32" rx="10" fill="#3b82f6" />
-            </g>
-          </g>
-        </g>
-      )}
-
-      {/* Scene 2: Rain on window & puddles */}
-      {id === 2 && (
-        <g>
-          <rect x="145" y="75" width="310" height="100" rx="14" fill="#0ea5e9" opacity="0.22" stroke="#bae6fd" strokeWidth="4" />
-          <text x="300" y="130" textAnchor="middle" fill="#e0f2fe" fontWeight="800" fontSize="22">
-            💧 Tap, tap, tap!
-          </text>
-          <text x="300" y="158" textAnchor="middle" fill="#bae6fd" fontWeight="700" fontSize="14">
-            Raindrops & silver puddles outside!
-          </text>
-        </g>
-      )}
-
-      {/* Scene 3: Mother handing yellow umbrella to Tom */}
-      {id === 3 && (
-        <g>
-          {/* Mother */}
-          <circle cx="215" cy="112" r="22" fill="#fed7aa" />
-          <path d="M192 108 Q215 80 238 108 Z" fill="#7c2d12" />
-          <rect x="193" y="134" width="44" height="54" rx="14" fill="#ec4899" />
-          {/* Yellow Umbrella */}
-          <g transform="translate(300, 128)">
-            <g className="stage-bob">
-              <path d="M-45 0 Q0 -42 45 0 Z" fill="#facc15" stroke="#ca8a04" strokeWidth="3" />
-              <line x1="0" y1="0" x2="0" y2="38" stroke="#78350f" strokeWidth="5" strokeLinecap="round" />
-            </g>
-          </g>
-          {/* Tom */}
-          <circle cx="385" cy="122" r="20" fill="#fed7aa" />
-          <path d="M365 118 Q385 95 405 118 Z" fill="#1e293b" />
-          <rect x="366" y="142" width="38" height="46" rx="12" fill="#3b82f6" />
-        </g>
-      )}
-
-      {/* Scene 4: Mrs Lee shielding head with paper bag */}
-      {id === 4 && (
-        <g>
-          {/* Tom on left with umbrella */}
-          <path d="M110 112 Q165 65 220 112 Z" fill="#facc15" stroke="#ca8a04" strokeWidth="3" />
-          <line x1="165" y1="112" x2="165" y2="162" stroke="#78350f" strokeWidth="4" />
-          <circle cx="165" cy="134" r="18" fill="#fed7aa" />
-          <rect x="148" y="152" width="34" height="42" rx="10" fill="#3b82f6" />
-
-          {/* Mrs Lee on right with paper bag */}
-          <g transform="translate(425, 134)">
-            <g className="stage-bob">
-              <rect x="-32" y="-34" width="64" height="22" rx="5" fill="#d97706" />
-              <circle cx="0" cy="0" r="19" fill="#fed7aa" />
-              <rect x="-18" y="19" width="36" height="44" rx="11" fill="#0d9488" />
-            </g>
-          </g>
-        </g>
-      )}
-
-      {/* Scene 5: Tom sharing yellow umbrella with Mrs Lee */}
-      {id === 5 && (
-        <g>
-          <g transform="translate(300, 108)">
-            <g className="stage-bob">
-              <path d="M-92 0 Q0 -58 92 0 Z" fill="#facc15" stroke="#ca8a04" strokeWidth="4" />
-              <line x1="0" y1="0" x2="0" y2="56" stroke="#78350f" strokeWidth="5" />
-            </g>
-          </g>
-          <circle cx="265" cy="136" r="18" fill="#fed7aa" />
-          <rect x="249" y="154" width="32" height="42" rx="10" fill="#3b82f6" />
-          <circle cx="335" cy="134" r="19" fill="#fed7aa" />
-          <rect x="317" y="153" width="36" height="43" rx="10" fill="#0d9488" />
-          <text x="300" y="216" textAnchor="middle" fill="#fde047" fontWeight="800" fontSize="14">
-            💛 Dry and smiling together under one bright umbrella!
-          </text>
-        </g>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="story-card animate-pop" style={{ maxWidth: '940px' }}>
@@ -350,7 +229,7 @@ export const CS1RainyDayStory: React.FC<CS1RainyDayStoryProps> = ({ onNextPhase 
 
       {/* Visual Story Scene Card */}
       <div style={{ background: '#f8fafc', borderRadius: '20px', padding: '18px', border: '2px solid #e2e8f0', marginBottom: '18px' }}>
-        {renderRainySceneSvg(scene.id)}
+        <CartoonStoryFrame lessonId="cs1" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#1f5fbf" height={300} onClick={() => speech.speak(scene.narration)} />
 
         <div style={{ marginTop: '14px' }}>
           <span

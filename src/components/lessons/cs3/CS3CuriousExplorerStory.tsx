@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface CS3CuriousExplorerStoryProps {
   onNextPhase: () => void;
@@ -128,74 +129,7 @@ export const CS3CuriousExplorerStory: React.FC<CS3CuriousExplorerStoryProps> = (
     });
   };
 
-  const renderExplorerSvg = (id: number) => (
-    <svg viewBox="0 0 600 220" className="w-full" style={{ borderRadius: '18px', border: '2px solid #c4b5fd', background: '#ecfeff' }}>
-      <rect width="600" height="165" fill={id === 5 ? '#dbeafe' : '#bae6fd'} />
-      <rect y="165" width="600" height="55" fill="#86efac" />
-
-      {/* Nina Character on Left */}
-      <g transform="translate(135, 130)">
-        <g className="stage-bob">
-          <circle cx="0" cy="0" r="20" fill="#fed7aa" />
-          <path d="M-22 -4 Q0 -26 22 -4 Z" fill="#92400e" />
-          <rect x="-18" y="20" width="36" height="44" rx="10" fill="#7c3aed" />
-        </g>
-      </g>
-
-      {id === 1 && (
-        <g transform="translate(415, 108)">
-          <g className="stage-bob">
-            <ellipse cx="0" cy="0" rx="28" ry="20" fill="#3b82f6" />
-            <circle cx="-22" cy="-10" r="13" fill="#60a5fa" />
-            <polygon points="-34,-12 -46,-8 -34,-4" fill="#f59e0b" />
-            <text x="18" y="-28" fontSize="22">🎵</text>
-          </g>
-        </g>
-      )}
-
-      {id === 2 && (
-        <g>
-          {/* Enormous Tree */}
-          <rect x="355" y="72" width="110" height="102" rx="14" fill="#78350f" />
-          <ellipse cx="410" cy="58" rx="145" ry="52" fill="#15803d" />
-          <text x="410" y="64" textAnchor="middle" fill="#dcfce7" fontWeight="800" fontSize="15">
-            🌳 ENORMOUS TREE!
-          </text>
-        </g>
-      )}
-
-      {id === 3 && (
-        <g>
-          {/* Magnifying Glass + Tiny Bug */}
-          <ellipse cx="410" cy="128" rx="85" ry="30" fill="#22c55e" />
-          <circle cx="410" cy="128" r="38" fill="#ffffff" opacity="0.4" stroke="#4f46e5" strokeWidth="6" />
-          <circle cx="410" cy="128" r="7" fill="#dc2626" />
-          <text x="410" y="80" textAnchor="middle" fill="#4f46e5" fontWeight="800" fontSize="13">
-            🔎 TINY BEETLE (grain of rice size)
-          </text>
-        </g>
-      )}
-
-      {id === 4 && (
-        <g>
-          {/* Log + Exhausted zzz */}
-          <rect x="320" y="148" width="160" height="28" rx="12" fill="#78350f" />
-          <text x="200" y="92" fill="#5b21b6" fontWeight="800" fontSize="20">😮‍💨 Phew... Exhausted!</text>
-        </g>
-      )}
-
-      {id === 5 && (
-        <g>
-          {/* Hidden Waterfall */}
-          <rect x="350" y="55" width="175" height="115" rx="16" fill="#64748b" />
-          <rect x="395" y="65" width="85" height="105" rx="10" fill="#38bdf8" />
-          <text x="437" y="122" textAnchor="middle" fill="#ffffff" fontWeight="800" fontSize="15">
-            ✨ Secret Waterfall!
-          </text>
-        </g>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="story-card animate-pop" style={{ maxWidth: '940px' }}>
@@ -273,7 +207,7 @@ export const CS3CuriousExplorerStory: React.FC<CS3CuriousExplorerStoryProps> = (
 
       {/* Scene Card */}
       <div style={{ background: '#f8fafc', borderRadius: '20px', padding: '18px', border: '2px solid #e2e8f0', marginBottom: '18px' }}>
-        {renderExplorerSvg(scene.id)}
+        <CartoonStoryFrame lessonId="cs3" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#6a3cf0" height={300} onClick={() => speech.speak(scene.narration)} />
 
         <div style={{ marginTop: '14px' }}>
           <span

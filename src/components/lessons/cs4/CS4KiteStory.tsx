@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface CS4KiteStoryProps {
   onNextPhase: () => void;
@@ -97,61 +98,7 @@ export const CS4KiteStory: React.FC<CS4KiteStoryProps> = ({ onNextPhase }) => {
     });
   };
 
-  const renderKiteSvg = (id: number) => (
-    <svg viewBox="0 0 600 220" className="w-full" style={{ borderRadius: '18px', border: '2px solid #fbcfe8', background: '#fdf2f8' }}>
-      <rect width="600" height="165" fill={id === 2 ? '#94a3b8' : '#bae6fd'} />
-      <rect y="165" width="600" height="55" fill="#86efac" />
-
-      {/* Tall Banyan Tree on Right */}
-      <rect x="445" y="75" width="38" height="100" rx="8" fill="#78350f" />
-      <ellipse cx="464" cy="64" rx="95" ry="48" fill="#15803d" />
-
-      {/* Aarav Character */}
-      <g transform="translate(120, 130)">
-        <circle cx="0" cy="0" r="18" fill="#fed7aa" />
-        <rect x="-15" y="18" width="30" height="40" rx="9" fill="#be185d" />
-      </g>
-
-      {/* Kite position per scene */}
-      {id === 1 && (
-        <g transform="translate(260, 62)">
-          <g className="stage-bob">
-            <polygon points="0,-24 22,0 0,24 -22,0" fill="#f43f5e" stroke="#fde047" strokeWidth="3" />
-          </g>
-        </g>
-      )}
-      {id === 2 && (
-        <g>
-          <path d="M160 65 Q260 40 365 65" fill="none" stroke="#e2e8f0" strokeWidth="5" strokeDasharray="8 6" />
-          <g transform="translate(365, 62)">
-            <g className="stage-bob">
-              <polygon points="0,-22 20,0 0,22 -20,0" fill="#f43f5e" stroke="#fde047" strokeWidth="3" />
-            </g>
-          </g>
-        </g>
-      )}
-      {(id === 3 || id === 4) && (
-        <g transform="translate(450, 58)">
-          <polygon points="0,-20 18,0 0,20 -18,0" fill="#f43f5e" stroke="#fde047" strokeWidth="3" />
-        </g>
-      )}
-      {id >= 4 && (
-        <g>
-          {/* Older Sister Meera */}
-          <circle cx="290" cy="116" r="20" fill="#fed7aa" />
-          <rect x="272" y="136" width="36" height="46" rx="10" fill="#7c3aed" />
-          <line x1="304" y1="142" x2={id === 5 ? 430 : 350} y2={id === 5 ? 72 : 95} stroke="#b45309" strokeWidth="6" strokeLinecap="round" />
-        </g>
-      )}
-      {id === 5 && (
-        <g transform="translate(215, 118)">
-          <g className="stage-bob">
-            <polygon points="0,-20 18,0 0,20 -18,0" fill="#f43f5e" stroke="#fde047" strokeWidth="3" />
-          </g>
-        </g>
-      )}
-    </svg>
-  );
+  
 
   const pickedPause = pauseAnswers[scene.id];
 
@@ -231,7 +178,7 @@ export const CS4KiteStory: React.FC<CS4KiteStoryProps> = ({ onNextPhase }) => {
 
       {/* Visual Story Scene Card */}
       <div style={{ background: '#f8fafc', borderRadius: '20px', padding: '18px', border: '2px solid #e2e8f0', marginBottom: '18px' }}>
-        {renderKiteSvg(scene.id)}
+        <CartoonStoryFrame lessonId="cs4" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#be185d" height={300} onClick={() => speech.speak(scene.narration)} />
 
         <div style={{ marginTop: '14px' }}>
           <span

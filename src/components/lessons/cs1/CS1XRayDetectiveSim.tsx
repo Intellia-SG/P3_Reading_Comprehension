@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, Eye, HelpCircle, RotateCcw, Search, Sparkles, Star, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, Eye, FileText, HelpCircle, Lightbulb, Lock, RotateCcw, Search, Sparkles, Star, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { XRayLensBadgeSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface CS1XRayDetectiveSimProps {
   completedTaskIds: string[];
@@ -354,6 +356,8 @@ export const CS1XRayDetectiveSim: React.FC<CS1XRayDetectiveSimProps> = ({
       {/* Interactive Detective Tool Bar */}
       <div
         style={{
+          position: 'relative',
+          overflow: 'hidden',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -364,14 +368,20 @@ export const CS1XRayDetectiveSim: React.FC<CS1XRayDetectiveSimProps> = ({
           borderRadius: '18px',
           padding: '14px 18px',
           marginBottom: '16px',
+          border: tool === 'xray' ? '2.5px solid #22d3ee' : '2.5px solid #facc15',
+          transition: 'border-color 0.25s ease',
         }}
       >
-        <div>
-          <div style={{ fontSize: '11.5px', fontWeight: 800, color: '#93c5fd', letterSpacing: '0.05em' }}>
-            {activeCase.badge} · {activeStep.stepTitle.toUpperCase()}
-          </div>
-          <div style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 800, marginTop: '2px' }}>
-            ❓ {activeStep.prompt}
+        {tool === 'xray' && <div className="gm-xray-sweep" aria-hidden="true" />}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', position: 'relative', zIndex: 2 }}>
+          <XRayLensBadgeSvg tool={tool} />
+          <div>
+            <div style={{ fontSize: '11.5px', fontWeight: 800, color: '#93c5fd', letterSpacing: '0.05em' }}>
+              {activeCase.badge} · {activeStep.stepTitle.toUpperCase()}
+            </div>
+            <div style={{ fontFamily: 'var(--font-heading)', fontSize: '18px', fontWeight: 800, marginTop: '2px' }}>
+              <HelpCircle size={18} color="#93c5fd" style={{ verticalAlign: '-3px', marginRight: '6px' }} />{activeStep.prompt}
+            </div>
           </div>
         </div>
 
@@ -379,6 +389,7 @@ export const CS1XRayDetectiveSim: React.FC<CS1XRayDetectiveSimProps> = ({
           <button
             type="button"
             onClick={() => {
+              sfx.pop();
               setTool('highlighter');
               setFeedback(null);
             }}
@@ -404,6 +415,7 @@ export const CS1XRayDetectiveSim: React.FC<CS1XRayDetectiveSimProps> = ({
           <button
             type="button"
             onClick={() => {
+              sfx.pop();
               setTool('xray');
               setFeedback(null);
             }}
@@ -471,7 +483,7 @@ export const CS1XRayDetectiveSim: React.FC<CS1XRayDetectiveSimProps> = ({
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px', position: 'relative' }}>
           <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '17px' }}>
-            📄 {activeCase.passageTitle}
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><FileText size={16} />{activeCase.passageTitle}</span>
           </div>
           <span
             style={{
@@ -562,8 +574,8 @@ export const CS1XRayDetectiveSim: React.FC<CS1XRayDetectiveSimProps> = ({
       >
         <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '15px', marginBottom: '10px', color: '#0f172a' }}>
           {allCluesCollected
-            ? '✅ Evidence Ready! Select the Supported Answer:'
-            : '🔒 Collect the passage clue(s) above first to unlock your answer check:'}
+            ? <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><CheckCircle2 size={16} color="#16a34a" />Evidence Ready! Select the Supported Answer:</span>
+            : <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><Lock size={15} />Collect the passage clue(s) above first to unlock your answer check:</span>}
         </div>
 
         <div style={{ display: 'grid', gap: '9px' }}>
@@ -601,7 +613,7 @@ export const CS1XRayDetectiveSim: React.FC<CS1XRayDetectiveSimProps> = ({
 
         {showHint && (
           <div style={{ marginTop: '10px', padding: '10px 12px', borderRadius: '10px', background: '#e0f2fe', color: '#0369a1', fontWeight: 700, fontSize: '13.5px' }}>
-            💡 Hint: {activeStep.hint}
+            <Lightbulb size={15} style={{ verticalAlign: '-2px', marginRight: '5px' }} />Hint: {activeStep.hint}
           </div>
         )}
 
@@ -618,7 +630,7 @@ export const CS1XRayDetectiveSim: React.FC<CS1XRayDetectiveSimProps> = ({
               fontSize: '14px',
             }}
           >
-            {feedback.ok ? <CheckCircle2 size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : '🔎 '}
+            {feedback.ok ? <CheckCircle2 size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : <Search size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} />}
             {feedback.text}
           </div>
         )}

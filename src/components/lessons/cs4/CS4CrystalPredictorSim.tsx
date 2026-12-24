@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, HelpCircle, RotateCcw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, HelpCircle, Lightbulb, RotateCcw, Search, Sparkles, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { CrystalBallSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface CS4CrystalPredictorSimProps {
   completedTaskIds: string[];
@@ -403,40 +405,55 @@ export const CS4CrystalPredictorSim: React.FC<CS4CrystalPredictorSimProps> = ({
         </div>
 
         {/* 3 Choice Paths */}
-        <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '14.5px', marginBottom: '10px', color: '#fde047' }}>
-          🔮 CHOOSE THE MOST LOGICAL PREDICTION:
+        <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '14.5px', marginBottom: '10px', color: '#fde047', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <Sparkles size={16} />CHOOSE THE MOST LOGICAL PREDICTION:
         </div>
 
-        <div style={{ display: 'grid', gap: '9px' }}>
-          {decision.choices.map((c) => {
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+          {decision.choices.map((c, idx) => {
             const active = selectedChoice?.id === c.id;
+            const ballColors = ['#a855f7', '#06b6d4', '#ec4899'];
             return (
               <button
                 key={c.id}
                 type="button"
-                onClick={() => handlePickChoice(c)}
+                onClick={() => {
+                  if (c.isLogical) sfx.correct();
+                  else sfx.wrong();
+                  handlePickChoice(c);
+                }}
                 style={{
-                  textAlign: 'left',
-                  padding: '12px 15px',
-                  borderRadius: '14px',
+                  textAlign: 'center',
+                  padding: '16px 14px',
+                  borderRadius: '18px',
                   border: active
                     ? c.isLogical
-                      ? '2.5px solid #4ade80'
-                      : '2.5px solid #f87171'
-                    : '1.5px solid rgba(255,255,255,0.28)',
+                      ? '3px solid #4ade80'
+                      : '3px solid #f87171'
+                    : '2px solid rgba(255,255,255,0.28)',
                   background: active
                     ? c.isLogical
                       ? '#dcfce7'
                       : '#fee2e2'
-                    : 'rgba(255,255,255,0.12)',
+                    : 'rgba(255,255,255,0.1)',
                   color: active ? (c.isLogical ? '#166534' : '#991b1b') : '#ffffff',
                   fontWeight: 700,
                   fontSize: '14.5px',
                   cursor: 'pointer',
-                  transition: 'all 0.18s ease',
+                  transition: 'all 0.2s ease',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '8px',
                 }}
               >
-                {c.label}
+                <CrystalBallSvg
+                  label={String(idx + 1)}
+                  color={ballColors[idx % 3]}
+                  selected={active}
+                  isCorrect={c.isLogical}
+                />
+                <span>{c.label}</span>
               </button>
             );
           })}
@@ -444,7 +461,7 @@ export const CS4CrystalPredictorSim: React.FC<CS4CrystalPredictorSimProps> = ({
 
         {showHint && (
           <div style={{ marginTop: '12px', padding: '10px 13px', borderRadius: '11px', background: '#e0f2fe', color: '#0369a1', fontWeight: 700, fontSize: '13.5px' }}>
-            💡 Clue Hint: {decision.hint}
+            <Lightbulb size={15} style={{ verticalAlign: '-2px', marginRight: '5px' }} />Clue Hint: {decision.hint}
           </div>
         )}
 
@@ -466,7 +483,7 @@ export const CS4CrystalPredictorSim: React.FC<CS4CrystalPredictorSimProps> = ({
               {selectedChoice.panelTitle}
             </div>
             <p style={{ margin: '0 0 6px', fontSize: '15px', fontWeight: 600 }}>{selectedChoice.panelText}</p>
-            <div style={{ fontSize: '13px', fontWeight: 800 }}>🔎 {selectedChoice.clueExplain}</div>
+            <div style={{ fontSize: '13px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Search size={14} />{selectedChoice.clueExplain}</div>
           </div>
         )}
 

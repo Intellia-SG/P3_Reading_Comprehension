@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, HelpCircle, Lock, RotateCcw, Sparkles, Unlock, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, HelpCircle, Lightbulb, Lock, RotateCcw, Search, Sparkles, Unlock, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { SecretVaultSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface CS3CodebreakerSimProps {
   completedTaskIds: string[];
@@ -265,9 +267,12 @@ export const CS3CodebreakerSim: React.FC<CS3CodebreakerSimProps> = ({
           transition: 'border-color 0.3s ease',
         }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px' }}>
-          <div style={{ fontFamily: 'var(--font-heading)', fontSize: '12.5px', fontWeight: 800, color: '#c4b5fd' }}>
-            {activeLevel.badge} · CODE {puzzleIdx + 1}/{activeLevel.puzzles.length}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <SecretVaultSvg unlocked={unlockedThisPuzzle} />
+            <div style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#c4b5fd' }}>
+              {activeLevel.badge} · CODE {puzzleIdx + 1}/{activeLevel.puzzles.length}
+            </div>
           </div>
 
           <div
@@ -313,7 +318,10 @@ export const CS3CodebreakerSim: React.FC<CS3CodebreakerSimProps> = ({
           onDrop={(e) => {
             e.preventDefault();
             const dropped = e.dataTransfer.getData('text/plain');
-            if (dropped) tryWordSubstitution(dropped);
+            if (dropped) {
+              sfx.unlock();
+              tryWordSubstitution(dropped);
+            }
           }}
           onClick={() => {
             if (selectedTileWord && !unlockedThisPuzzle) {
@@ -349,7 +357,7 @@ export const CS3CodebreakerSim: React.FC<CS3CodebreakerSimProps> = ({
           {activePuzzle.afterWord}
 
           <div style={{ marginTop: '12px', fontSize: '13.5px', fontWeight: 700, color: '#5b21b6' }}>
-            🔎 Context Clue Spotlight: <em>“{activePuzzle.contextClue}”</em>
+            <Search size={15} style={{ verticalAlign: '-2px', marginRight: '5px' }} />Context Clue Spotlight: <em>“{activePuzzle.contextClue}”</em>
           </div>
         </div>
 
@@ -384,7 +392,7 @@ export const CS3CodebreakerSim: React.FC<CS3CodebreakerSimProps> = ({
                     opacity: disabled ? 0.65 : 1,
                   }}
                 >
-                  <span>🔐</span>
+                  <Lock size={15} />
                   <span>{opt.word}</span>
                 </button>
               );
@@ -395,7 +403,7 @@ export const CS3CodebreakerSim: React.FC<CS3CodebreakerSimProps> = ({
 
       {showHint && (
         <div style={{ marginBottom: '12px', padding: '11px 14px', borderRadius: '12px', background: '#e0f2fe', color: '#0369a1', fontWeight: 700, fontSize: '14px' }}>
-          💡 Hint: {activePuzzle.hint}
+          <Lightbulb size={15} style={{ verticalAlign: '-2px', marginRight: '5px' }} />Hint: {activePuzzle.hint}
         </div>
       )}
 
@@ -412,7 +420,7 @@ export const CS3CodebreakerSim: React.FC<CS3CodebreakerSimProps> = ({
             fontSize: '14.5px',
           }}
         >
-          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : '🔎 '}
+          {feedback.ok ? <CheckCircle2 size={16} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : <Search size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} />}
           {feedback.text}
         </div>
       )}

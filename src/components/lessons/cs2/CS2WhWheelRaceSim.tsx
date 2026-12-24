@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, RotateCcw, Sparkles, Trophy, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, BookOpen, CheckCircle2, Compass, Gem, Lightbulb, Map, MapPin, RotateCcw, Sparkles, Star, Trophy, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { sfx } from '../../../utils/sfx';
 
 interface CS2WhWheelRaceSimProps {
   completedTaskIds: string[];
@@ -210,7 +211,10 @@ export const CS2WhWheelRaceSim: React.FC<CS2WhWheelRaceSimProps> = ({
             <button
               key={b.taskId}
               type="button"
-              onClick={() => switchBoard(idx)}
+              onClick={() => {
+                sfx.pop();
+                switchBoard(idx);
+              }}
               style={{
                 padding: '9px 14px',
                 borderRadius: '12px',
@@ -240,8 +244,8 @@ export const CS2WhWheelRaceSim: React.FC<CS2WhWheelRaceSimProps> = ({
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
-          <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '15px' }}>
-            🗺️ ISLAND TRAIL PROGRESS: {gemsCollected}/6 WH-GEMS COLLECTED
+          <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 800, fontSize: '15px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <Map size={17} />ISLAND TRAIL PROGRESS: {gemsCollected}/6 WH-GEMS COLLECTED
           </div>
           <div style={{ fontSize: '13px', fontWeight: 700, opacity: 0.92 }}>
             Spin the Wheel → Answer → Race to the Treasure Chest!
@@ -265,8 +269,11 @@ export const CS2WhWheelRaceSim: React.FC<CS2WhWheelRaceSimProps> = ({
                   background: passed || avatarHere ? 'rgba(255,255,255,0.24)' : 'rgba(255,255,255,0.08)',
                 }}
               >
-                <div style={{ fontSize: '20px' }}>
-                  {avatarHere ? '🧭' : isFinish ? '💎' : passed ? '⭐' : '🏝️'}
+                <div
+                  className={avatarHere ? 'gm-float-slow' : isFinish ? 'gm-sparkle' : undefined}
+                  style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '28px' }}
+                >
+                  {avatarHere ? <Compass size={24} color="#fde047" /> : isFinish ? <Gem size={22} color="#67e8f9" /> : passed ? <Star size={20} fill="#fde047" color="#fde047" /> : <MapPin size={18} color="#e2e8f0" />}
                 </div>
                 <div style={{ fontFamily: 'var(--font-heading)', fontSize: '11px', fontWeight: 800 }}>
                   {step === 0 ? 'START' : isFinish ? 'CHEST' : `STEP ${step}`}
@@ -289,7 +296,7 @@ export const CS2WhWheelRaceSim: React.FC<CS2WhWheelRaceSimProps> = ({
             fontWeight: 500,
           }}
         >
-          <strong>📖 Island Story Clue:</strong> {board.passage}
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', marginRight: '6px' }}><BookOpen size={15} color={board.accent} />Island Story Clue:</strong> {board.passage}
         </div>
       </div>
 
@@ -472,7 +479,7 @@ export const CS2WhWheelRaceSim: React.FC<CS2WhWheelRaceSimProps> = ({
                     fontSize: '13.5px',
                   }}
                 >
-                  {feedback.ok ? <CheckCircle2 size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : '💡 '}
+                  {feedback.ok ? <CheckCircle2 size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} /> : <Lightbulb size={15} style={{ verticalAlign: 'middle', marginRight: '6px' }} />}
                   {feedback.text}
                 </div>
               )}
