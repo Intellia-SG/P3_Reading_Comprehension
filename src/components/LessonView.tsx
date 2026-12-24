@@ -91,9 +91,13 @@ export const LessonView: React.FC<LessonViewProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Global automatic ElevenLabs narration when entering any of the 54 lesson phases
+  // Global automatic ElevenLabs narration when entering any of the 54 lesson phases.
+  // speakDelayed cancels cleanly if the user switches/skips phases or triggers other audio.
   useEffect(() => {
-    if (!speech.isEnabled()) return;
+    if (!speech.isEnabled()) {
+      speech.stop();
+      return;
+    }
     let narrationText = '';
     if (phase === 'intro') {
       narrationText = `Welcome to Lesson ${lesson.lessonNumber}: ${lesson.title}. ${lesson.intro.summary}`;
@@ -105,14 +109,9 @@ export const LessonView: React.FC<LessonViewProps> = ({
     }
 
     if (narrationText) {
-      const timer = window.setTimeout(() => {
-        speech.speak(narrationText);
-      }, 220);
-      return () => {
-        window.clearTimeout(timer);
-        speech.stop();
-      };
+      return speech.speakDelayed(narrationText, 220);
     }
+    speech.stop();
     return () => speech.stop();
   }, [lesson.id, phase]);
 
