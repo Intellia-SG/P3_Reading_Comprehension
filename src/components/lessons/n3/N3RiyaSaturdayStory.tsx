@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface N3RiyaSaturdayStoryProps {
   onNextPhase: () => void;
@@ -119,55 +120,7 @@ export const N3RiyaSaturdayStory: React.FC<N3RiyaSaturdayStoryProps> = ({ onNext
     });
   };
 
-  const renderSceneArt = (id: number) => {
-    const sky = id === 5 ? '#1E1B4B' : id === 4 ? '#FFFBEB' : '#E0F2FE';
-    return (
-      <svg viewBox="0 0 640 290" className="w-full" style={{ borderRadius: '18px', border: '2px solid #99f6e4', background: sky }}>
-        <rect width="640" height="290" fill={sky} />
-        {id === 5 ? (
-          <>
-            <circle cx="545" cy="54" r="24" fill="#FEF08A" />
-            <circle cx="120" cy="48" r="3" fill="#FFFFFF" />
-            <circle cx="240" cy="36" r="2.5" fill="#FFFFFF" />
-            <circle cx="420" cy="64" r="3" fill="#FFFFFF" />
-          </>
-        ) : (
-          <circle cx="555" cy="56" r="28" fill="#FDE047" />
-        )}
-
-        {/* Ground / Room Floor */}
-        <rect y="200" width="640" height="90" fill={id === 3 ? '#86EFAC' : id === 5 ? '#312E81' : '#FDE68A'} />
-
-        {/* Clock */}
-        <g transform="translate(46, 36)">
-          <circle cx="34" cy="34" r="28" fill="#FFFFFF" stroke="#0F766E" strokeWidth="3.5" />
-          <line x1="34" y1="34" x2="34" y2="16" stroke="#1B1238" strokeWidth="3" strokeLinecap="round" />
-          <line x1="34" y1="34" x2={id >= 3 ? 48 : 44} y2="34" stroke="#0F766E" strokeWidth="3" strokeLinecap="round" />
-          <text x="34" y="78" textAnchor="middle" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="12" fontWeight="800" fill={id === 5 ? '#FFFFFF' : '#0F766E'}>
-            {SATURDAY_SCENES[id - 1].time}
-          </text>
-        </g>
-
-        {/* Central Character Riya + Prop */}
-        <g transform="translate(210, 108)">
-          <g className="stage-bob">
-            <circle cx="42" cy="30" r="22" fill="#FDBA74" />
-            <path d="M20 26 C20 4, 64 4, 64 26" fill="#2A0F63" />
-            <circle cx="35" cy="30" r="2.8" fill="#1B1238" />
-            <circle cx="49" cy="30" r="2.8" fill="#1B1238" />
-            <path d="M35 38 Q42 44 49 38" stroke="#9A3412" strokeWidth="2.4" fill="none" />
-            <rect x="22" y="52" width="40" height="58" rx="14" fill="#0F766E" />
-          </g>
-        </g>
-
-        {/* Scene Prop */}
-        <g transform="translate(360, 118)">
-          <rect width="160" height="92" rx="18" fill="#FFFFFF" stroke="#0F766E" strokeWidth="3" />
-          <text x="80" y="58" textAnchor="middle" fontSize="48">{SATURDAY_SCENES[id - 1].emoji}</text>
-        </g>
-      </svg>
-    );
-  };
+  
 
   return (
     <div className="animate-pop" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -278,7 +231,7 @@ export const N3RiyaSaturdayStory: React.FC<N3RiyaSaturdayStoryProps> = ({ onNext
         </div>
 
         <div key={scene.id} className="animate-pop">
-          {renderSceneArt(scene.id)}
+          <CartoonStoryFrame lessonId="n3" sceneId={scene.id} badge={`${scene.seqWord} · ${scene.time}`} title={scene.title} accentColor="#0f766e" height={300} onClick={() => speech.speak(scene.narration)} />
           <div style={{ marginTop: '14px', background: '#ffffff', borderRadius: '18px', border: '2px solid #0f766e', padding: '16px 18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
               <h3 style={{ fontSize: '20px', fontWeight: 800 }}>{scene.title}</h3>

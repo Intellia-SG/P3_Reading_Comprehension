@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface N5BirdhouseStoryProps {
   onNextPhase: () => void;
@@ -113,70 +114,7 @@ export const N5BirdhouseStory: React.FC<N5BirdhouseStoryProps> = ({ onNextPhase 
     });
   };
 
-  const renderBirdSceneSvg = (id: number) => (
-    <svg viewBox="0 0 640 300" className="w-full" style={{ borderRadius: '18px', border: '2px solid #fbcfe8', background: '#FEFCE8' }}>
-      <rect width="640" height="300" fill={id <= 2 ? '#E0F2FE' : '#FEFCE8'} />
-      <rect y="210" width="640" height="90" fill="#86EFAC" />
-      {/* Tree Trunk & Branch */}
-      <rect x="440" y="30" width="44" height="195" rx="8" fill="#78350F" />
-      <rect x="305" y="75" width="150" height="18" rx="8" fill="#78350F" />
-      <circle cx="462" cy="48" r="78" fill="#15803D" />
-
-      {/* Birdhouse position: fallen on ground in Scenes 1-2, on workbench in 3-4, safely hung in 5 */}
-      {id <= 2 && (
-        <g transform="translate(260, 178) rotate(22 45 45)">
-          <rect x="12" y="28" width="66" height="58" rx="6" fill="#FDBA74" stroke="#9A3412" strokeWidth="3" />
-          <polygon points="2,32 45,2 88,32" fill="#DC2626" />
-          <circle cx="45" cy="56" r="13" fill="#431407" />
-          {id === 2 && <path d="M18 42 L38 64 M62 34 L72 72" stroke="#7C2D12" strokeWidth="3" strokeDasharray="4 3" />}
-        </g>
-      )}
-
-      {id === 3 && (
-        <g transform="translate(300, 106)">
-          {/* Grandfather */}
-          <circle cx="30" cy="24" r="20" fill="#FDBA74" />
-          <path d="M10 22 C10 4, 50 4, 50 22" fill="#CBD5E1" />
-          <rect x="10" y="44" width="40" height="56" rx="12" fill="#1F5FBF" />
-        </g>
-      )}
-
-      {id === 4 && (
-        <g transform="translate(245, 168)">
-          <rect x="0" y="42" width="150" height="18" rx="6" fill="#92400E" />
-          <rect x="44" y="-8" width="62" height="52" rx="6" fill="#FDBA74" stroke="#9A3412" strokeWidth="3" />
-          <polygon points="34,-4 75,-34 116,-4" fill="#0F766E" />
-          <circle cx="75" cy="18" r="12" fill="#431407" />
-          <text x="124" y="18" fontSize="26">🔨</text>
-        </g>
-      )}
-
-      {id === 5 && (
-        <g transform="translate(320, 88)">
-          <line x1="45" y1="-6" x2="45" y2="12" stroke="#78350F" strokeWidth="4" />
-          <rect x="12" y="28" width="66" height="58" rx="6" fill="#FDBA74" stroke="#9A3412" strokeWidth="3" />
-          <polygon points="2,32 45,2 88,32" fill="#0F766E" />
-          <circle cx="45" cy="56" r="13" fill="#431407" />
-          <text x="92" y="34" fontSize="24">🎶</text>
-        </g>
-      )}
-
-      {/* Leo */}
-      <g transform="translate(110, 126)">
-        <g className="stage-bob">
-          <circle cx="28" cy="22" r="19" fill="#FDBA74" />
-          <path d="M9 18 C9 2, 47 2, 47 18" fill="#1E293B" />
-          <rect x="11" y="41" width="34" height="52" rx="12" fill="#BE185D" />
-          <rect x="14" y="93" width="11" height="24" rx="4" fill="#1E293B" />
-          <rect x="31" y="93" width="11" height="24" rx="4" fill="#1E293B" />
-        </g>
-      </g>
-
-      {/* Bluebirds */}
-      <text x={id === 5 ? 390 : 210} y={id === 5 ? 116 : 190} fontSize="30">🐦</text>
-      <text x={id === 5 ? 280 : 370} y={id === 5 ? 124 : 185} fontSize="26">🐦</text>
-    </svg>
-  );
+  
 
   return (
     <div className="animate-pop" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -234,7 +172,7 @@ export const N5BirdhouseStory: React.FC<N5BirdhouseStoryProps> = ({ onNextPhase 
         </div>
 
         <div key={scene.id} className="animate-pop">
-          {renderBirdSceneSvg(scene.id)}
+          <CartoonStoryFrame lessonId="n5" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#be185d" height={300} onClick={() => speech.speak(scene.narration)} />
           <div style={{ marginTop: '14px', background: '#ffffff', borderRadius: '18px', border: '2px solid #be185d', padding: '16px 18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
               <h3 style={{ fontSize: '20px', fontWeight: 800 }}>{scene.title}</h3>

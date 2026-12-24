@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, ChevronLeft, ChevronRight, Flame, Pause, Play, RotateCcw, Sparkles, Star, Umbrella, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, ChevronLeft, ChevronRight, Cloud, Droplets, Flame, Pause, Play, RotateCcw, Sparkles, Star, Umbrella, Zap } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { UmbrellaHeroSvg, UmbrellaSkyBackdrop } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface N4UmbrellaCatchSimProps {
   completedTaskIds: string[];
@@ -233,9 +235,11 @@ export const N4UmbrellaCatchSim: React.FC<N4UmbrellaCatchSimProps> = ({
         caughtIdsRef.current = next;
         setCaughtIds(next);
         if (next.length === targetDrops.length) {
+          sfx.fanfare();
           onTaskSolved(round.taskId);
           speech.speak(`Round ${round.roundNum} complete! Every detail supports: ${activeUmbrella?.text}`);
         } else {
+          sfx.combo(combo + 1);
           speech.speak(`Caught! ${def.whySupports}`);
         }
       }
@@ -243,6 +247,7 @@ export const N4UmbrellaCatchSim: React.FC<N4UmbrellaCatchSimProps> = ({
       setScore((s) => s + 25 + combo * 10);
       setFeedback({ ok: true, msg: `✨ Caught "${def.text}"! ${def.whySupports}` });
     } else {
+      sfx.wrong();
       setCombo(0);
       setFeedback({ ok: false, msg: `Wrong raindrop! ${def.whySupports}` });
       speech.speak(def.whySupports);
@@ -256,8 +261,8 @@ export const N4UmbrellaCatchSim: React.FC<N4UmbrellaCatchSimProps> = ({
       {/* Arcade HUD */}
       <div className="surface-card" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <span style={{ background: 'linear-gradient(135deg, #b45309, #6a3cf0)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800 }}>
-            ☂️ UMBRELLA CATCH
+          <span style={{ background: 'linear-gradient(135deg, #b45309, #6a3cf0)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+            <Umbrella size={16} />UMBRELLA CATCH
           </span>
           <span className="eyebrow-pill" style={{ marginBottom: 0 }}>
             Round {round.roundNum}/3 · Topic: {round.topic}
@@ -367,19 +372,21 @@ export const N4UmbrellaCatchSim: React.FC<N4UmbrellaCatchSimProps> = ({
         }}
         style={{
           position: 'relative',
-          height: '380px',
+          height: '390px',
           borderRadius: '22px',
-          border: '3px solid #1f5fbf',
-          background: 'linear-gradient(180deg, #7dd3fc 0%, #e0f2fe 74%, #4ade80 74%, #22c55e 100%)',
+          border: '3px solid #0284c7',
+          background: '#7dd3fc',
           overflow: 'hidden',
           userSelect: 'none',
           cursor: hasValidUmbrella ? 'pointer' : 'default',
+          boxShadow: '0 16px 32px -16px rgba(2, 132, 199, 0.45)',
         }}
       >
+        <UmbrellaSkyBackdrop isPlaying={hasValidUmbrella && !paused && !roundDone} />
         {/* Top Sky Info */}
         <div style={{ position: 'absolute', top: '12px', left: '14px', right: '14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', zIndex: 3, pointerEvents: 'none' }}>
-          <span style={{ background: 'rgba(255,255,255,0.9)', padding: '5px 12px', borderRadius: '999px', fontFamily: 'var(--font-heading)', fontSize: '12.5px', fontWeight: 800, color: '#1b1238' }}>
-            {hasValidUmbrella ? `☂️ Holding: ${activeUmbrella?.text}` : '☁️ Pick the true Main Idea umbrella above to start catching!'}
+          <span style={{ background: 'rgba(255,255,255,0.92)', padding: '5px 12px', borderRadius: '999px', fontFamily: 'var(--font-heading)', fontSize: '12.5px', fontWeight: 800, color: '#1b1238', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            {hasValidUmbrella ? <><Umbrella size={14} color="#6a3cf0" />Holding: {activeUmbrella?.text}</> : <><Cloud size={14} color="#0284c7" />Pick the true Main Idea umbrella above to start catching!</>}
           </span>
           <span style={{ background: '#1b1238', color: '#fff', padding: '5px 12px', borderRadius: '999px', fontFamily: 'var(--font-heading)', fontSize: '12.5px', fontWeight: 800 }}>
             Caught: {caughtIds.length} / {targetDrops.length}
@@ -417,16 +424,16 @@ export const N4UmbrellaCatchSim: React.FC<N4UmbrellaCatchSimProps> = ({
             }}
             title="Move umbrella under this drop or tap directly to test!"
           >
-            💧 {item.def.emoji} {item.def.text}
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Droplets size={14} color="#0284c7" />{item.def.emoji} {item.def.text}</span>
           </button>
         ))}
 
-        {/* Cute Character with Umbrella */}
+        {/* Cute Illustrated Pip Owl Character with Colorful Umbrella */}
         <div
           style={{
             position: 'absolute',
             left: `${playerX}%`,
-            bottom: '34px',
+            bottom: '18px',
             transform: 'translateX(-50%)',
             transition: 'left 0.14s ease-out',
             textAlign: 'center',
@@ -434,8 +441,7 @@ export const N4UmbrellaCatchSim: React.FC<N4UmbrellaCatchSimProps> = ({
             pointerEvents: 'none',
           }}
         >
-          <div style={{ fontSize: '42px', lineHeight: 1 }}>☂️</div>
-          <div style={{ fontSize: '34px', lineHeight: 1, marginTop: '-6px' }}>🦉</div>
+          <UmbrellaHeroSvg active={hasValidUmbrella} tilt={(playerX - 50) * 0.22} />
         </div>
 
         {/* Mobile / Button Move Controls */}
@@ -477,15 +483,15 @@ export const N4UmbrellaCatchSim: React.FC<N4UmbrellaCatchSimProps> = ({
       )}
 
       <div className="surface-card" style={{ padding: '16px 18px' }}>
-        <div style={{ fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, color: '#6a3cf0', marginBottom: '8px' }}>
-          💧 Supporting Details Collected Under This Umbrella ({caughtIds.length}/{targetDrops.length})
+        <div style={{ fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, color: '#6a3cf0', marginBottom: '8px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <Droplets size={15} />Supporting Details Collected Under This Umbrella ({caughtIds.length}/{targetDrops.length})
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           {caughtIds.map((id) => {
             const def = round.raindrops.find((r) => r.id === id);
             return (
-              <span key={id} className="clue-pill" style={{ background: '#ecfdf5', borderColor: '#86efac', color: '#14532d' }}>
-                ✓ {def?.emoji} {def?.text}
+              <span key={id} className="clue-pill" style={{ background: '#ecfdf5', borderColor: '#86efac', color: '#14532d', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <CheckCircle2 size={14} />{def?.emoji} {def?.text}
               </span>
             );
           })}

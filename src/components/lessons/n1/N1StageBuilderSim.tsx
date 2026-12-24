@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, Clapperboard, Lightbulb, RotateCcw, Sparkles, Star, Volume2, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, Clapperboard, Film, Lightbulb, RotateCcw, ScrollText, Sparkles, Star, Theater, Video, Volume2, Zap } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { StageCurtainsOverlay } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface N1StageBuilderSimProps {
   completedTaskIds: string[];
@@ -273,8 +275,8 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
       {/* Short 4-Sentence Passage Card */}
       <div className="reading-paper-card">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
-          <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', textTransform: 'uppercase' }}>
-            📜 Director’s Script — {round.title}
+          <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+            <ScrollText size={14} />Director’s Script — {round.title}
           </span>
           <button
             type="button"
@@ -299,7 +301,7 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
         {/* Left: Empty / Active Movie Stage */}
         <div className="sim-card" style={{ padding: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-            <h3 style={{ fontSize: '18px', fontWeight: 800 }}>🎬 Movie Production Stage</h3>
+            <h3 style={{ fontSize: '18px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Film size={20} color="#6a3cf0" />Movie Production Stage</h3>
             <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-muted)' }}>
               {placedIds.length} / {round.requiredIds.length} Placed
             </span>
@@ -324,8 +326,9 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
               if (selectedPieceId) tryPlacePiece(selectedPieceId);
             }}
           >
+            <StageCurtainsOverlay active={true} />
             {/* Stage Header */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 2 }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 3, paddingTop: '22px' }}>
               <span
                 style={{
                   background: 'rgba(27, 18, 56, 0.78)',
@@ -337,12 +340,12 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
                   fontWeight: 800,
                 }}
               >
-                {activeBackground ? round.targetBgLabel : '🎥 Background: Drop a setting tile'}
+                {activeBackground ? round.targetBgLabel : <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Video size={14} />Background: Drop a setting tile</span>}
               </span>
 
               {sparkleKey > 0 && (
-                <span key={sparkleKey} className="sparkle-burst" style={{ fontSize: '24px' }}>
-                  ✨🌟✨
+                <span key={sparkleKey} className="sparkle-burst" style={{ display: 'inline-flex', gap: '4px', color: '#facc15' }}>
+                  <Sparkles size={22} /><Star size={22} fill="#facc15" /><Sparkles size={22} />
                 </span>
               )}
             </div>
@@ -361,7 +364,7 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
             >
               {placedActorsAndProps.length === 0 && !activeBackground && (
                 <div style={{ textAlign: 'center', color: '#e0e7ff', maxWidth: '280px' }}>
-                  <div style={{ fontSize: '34px', marginBottom: '6px' }}>🎬</div>
+                  <Clapperboard size={38} color="#c9b8ff" style={{ marginBottom: '8px' }} />
                   <div style={{ fontFamily: 'var(--font-heading)', fontSize: '15px', fontWeight: 700 }}>
                     {selectedPieceId
                       ? 'Tap anywhere on this stage to snap your piece!'
@@ -373,12 +376,13 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
               {placedActorsAndProps.map((piece) => (
                 <div
                   key={piece.id}
-                  className="stage-bob animate-pop"
+                  className="stage-bob gm-brick-snap"
                   style={{
-                    background: 'rgba(255, 255, 255, 0.94)',
+                    background: 'rgba(255, 255, 255, 0.96)',
                     border: '2.5px solid #6a3cf0',
+                    borderBottomWidth: '5px',
                     borderRadius: '18px',
-                    padding: '10px 14px',
+                    padding: '10px 16px',
                     textAlign: 'center',
                     boxShadow: '0 10px 20px rgba(27, 18, 56, 0.25)',
                   }}
@@ -431,7 +435,7 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
           {!sceneBuilt ? (
             <>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                <h3 style={{ fontSize: '18px', fontWeight: 800 }}>🎭 Director’s Prop &amp; Sticker Tray</h3>
+                <h3 style={{ fontSize: '18px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '8px' }}><Theater size={20} color="#6a3cf0" />Director’s Prop &amp; Sticker Tray</h3>
                 <button
                   type="button"
                   className="btn-outline"
@@ -458,6 +462,7 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
                       onDragStart={(e) => {
                         e.dataTransfer.setData('text/plain', piece.id);
                         setSelectedPieceId(piece.id);
+                        sfx.pop();
                       }}
                       onClick={() => setSelectedPieceId(active ? null : piece.id)}
                       onKeyDown={(e) => {
@@ -527,7 +532,7 @@ export const N1StageBuilderSim: React.FC<N1StageBuilderSimProps> = ({
                 >
                   {pickedQ === round.followUpQuestion.correctIndex ? (
                     <>
-                      <strong>🎬 Cut &amp; Print! (+{round.xpReward} XP)</strong> {round.followUpQuestion.explanation}
+                      <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Clapperboard size={15} />Cut &amp; Print! (+{round.xpReward} XP)</strong> {round.followUpQuestion.explanation}
                     </>
                   ) : (
                     <>

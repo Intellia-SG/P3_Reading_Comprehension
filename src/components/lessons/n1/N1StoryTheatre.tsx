@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface N1StoryTheatreProps {
   onNextPhase: () => void;
@@ -139,171 +140,7 @@ export const N1StoryTheatre: React.FC<N1StoryTheatreProps> = ({ onNextPhase }) =
     }
   };
 
-  const renderVisualScene = (id: number) => {
-    return (
-      <svg
-        viewBox="0 0 640 330"
-        className="w-full"
-        style={{ borderRadius: '18px', border: '2px solid #ebd8b0', background: '#eaf6ff' }}
-        role="img"
-        aria-label={scene.title}
-      >
-        <defs>
-          <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#E0F2FE" />
-            <stop offset="100%" stopColor="#FEF9C3" />
-          </linearGradient>
-        </defs>
-        <rect width="640" height="330" fill="url(#gSky)" />
-        <circle cx="565" cy="58" r="32" fill="#FDE047" />
-        {/* Garden Lawn & Fence */}
-        <rect x="0" y="195" width="640" height="40" fill="#FEF3C7" />
-        {[20, 68, 116, 164, 212, 260, 308, 356, 404, 452, 500, 548, 596].map((fx) => (
-          <rect key={fx} x={fx} y="168" width="26" height="58" rx="6" fill="#FFFBEB" stroke="#FDE68A" strokeWidth="2" />
-        ))}
-        <path d="M0 220 Q180 202 360 220 T640 212 L640 330 L0 330 Z" fill="#86EFAC" />
-        <path d="M0 264 Q260 245 640 270 L640 330 L0 330 Z" fill="#4ADE80" />
-
-        {/* Cozy House Door on Left */}
-        <g transform="translate(22, 84)">
-          <rect width="122" height="145" rx="8" fill="#FFF7ED" stroke="#FDBA74" strokeWidth="3" />
-          <polygon points="-8,4 61,-44 130,4" fill="#EA580C" />
-          <rect x="42" y="68" width="42" height="77" rx="6" fill="#9A3412" />
-          <circle cx="75" cy="108" r="4" fill="#FCD34D" />
-        </g>
-
-        {/* Flowers & Terracotta Pot on Right */}
-        <g transform="translate(415, 200)">
-          {[0, 36, 72].map((dx, i) => (
-            <g key={dx} transform={`translate(${dx}, 0)`}>
-              <line x1="12" y1="45" x2="12" y2="14" stroke="#15803D" strokeWidth="4" />
-              <circle cx="12" cy="12" r="11" fill={i === 1 ? '#FACC15' : '#EC4899'} />
-              <circle cx="12" cy="12" r="4.5" fill="#FFFBEB" />
-            </g>
-          ))}
-        </g>
-
-        {/* Big Flower Pot */}
-        <g transform="translate(500, 198)">
-          <polygon points="10,28 84,28 74,92 20,92" fill="#C2410C" stroke="#7C2D12" strokeWidth="3" />
-          <rect x="4" y="18" width="86" height="14" rx="5" fill="#EA580C" stroke="#7C2D12" strokeWidth="2.5" />
-          <ellipse cx="47" cy="12" rx="34" ry="16" fill="#16A34A" />
-        </g>
-
-        {/* Scene-Specific Visual Storytelling */}
-        {id === 1 && (
-          <>
-            {/* Riya happy in garden */}
-            <g transform="translate(210, 146)">
-              <g className="stage-bob">
-                <circle cx="30" cy="24" r="19" fill="#FDBA74" />
-                <path d="M11 22 C11 2, 49 2, 49 22" fill="#2A0F63" />
-                <circle cx="24" cy="24" r="2.5" fill="#1B1238" />
-                <circle cx="36" cy="24" r="2.5" fill="#1B1238" />
-                <path d="M25 32 Q30 37 35 32" stroke="#9A3412" strokeWidth="2.2" fill="none" />
-                <rect x="13" y="43" width="34" height="54" rx="12" fill="#6A3CF0" />
-                <rect x="16" y="97" width="11" height="28" rx="4" fill="#1E293B" />
-                <rect x="33" y="97" width="11" height="28" rx="4" fill="#1E293B" />
-              </g>
-            </g>
-            {/* Bruno leaping + yellow ball */}
-            <g transform="translate(325, 200)">
-              <g className="stage-bob">
-                <ellipse cx="38" cy="44" rx="28" ry="18" fill="#B4682A" />
-                <circle cx="58" cy="26" r="16" fill="#D9904E" />
-                <ellipse cx="47" cy="24" rx="6" ry="11" fill="#7C4315" />
-                <circle cx="62" cy="23" r="2.5" fill="#1B1238" />
-                <circle cx="68" cy="30" r="3" fill="#1B1238" />
-                <rect x="18" y="54" width="8" height="16" rx="4" fill="#92400E" />
-                <rect x="46" y="54" width="8" height="16" rx="4" fill="#92400E" />
-              </g>
-            </g>
-            <circle cx="430" cy="248" r="13" fill="#FACC15" stroke="#B45309" strokeWidth="2.5" />
-          </>
-        )}
-
-        {id === 2 && (
-          <>
-            {/* Riya stepping through door with blue water bowl */}
-            <g transform="translate(106, 152)">
-              <circle cx="28" cy="22" r="18" fill="#FDBA74" />
-              <path d="M10 20 C10 2, 46 2, 46 20" fill="#2A0F63" />
-              <rect x="12" y="40" width="32" height="50" rx="11" fill="#6A3CF0" />
-              <ellipse cx="52" cy="64" rx="14" ry="7" fill="#0EA5E9" stroke="#0369A1" strokeWidth="2" />
-            </g>
-            {/* Bruno looking toward flower pot */}
-            <g transform="translate(320, 212)">
-              <ellipse cx="34" cy="42" rx="26" ry="16" fill="#B4682A" />
-              <circle cx="52" cy="26" r="15" fill="#D9904E" />
-              <ellipse cx="42" cy="24" rx="5.5" ry="10" fill="#7C4315" />
-              <circle cx="57" cy="24" r="2.4" fill="#1B1238" />
-            </g>
-          </>
-        )}
-
-        {id === 3 && (
-          <>
-            {/* Surprised Riya holding blue bowl; empty garden */}
-            <g transform="translate(190, 146)">
-              <circle cx="30" cy="24" r="19" fill="#FDBA74" />
-              <path d="M11 22 C11 2, 49 2, 49 22" fill="#2A0F63" />
-              <circle cx="24" cy="23" r="2.8" fill="#1B1238" />
-              <circle cx="36" cy="23" r="2.8" fill="#1B1238" />
-              <circle cx="30" cy="33" r="4" fill="#9A3412" />
-              <rect x="13" y="43" width="34" height="54" rx="12" fill="#6A3CF0" />
-              <ellipse cx="56" cy="68" rx="15" ry="7" fill="#0EA5E9" stroke="#0369A1" strokeWidth="2" />
-              <text x="64" y="20" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="26" fontWeight="800" fill="#DC2626">!?</text>
-            </g>
-            {/* Lone yellow ball on grass */}
-            <circle cx="345" cy="268" r="13" fill="#FACC15" stroke="#B45309" strokeWidth="2.5" />
-          </>
-        )}
-
-        {id === 4 && (
-          <>
-            {/* Riya kneeling with magnifying glass + 5 tiny muddy footprints */}
-            <g transform="translate(268, 168)">
-              <circle cx="30" cy="22" r="18" fill="#FDBA74" />
-              <path d="M12 20 C12 2, 48 2, 48 20" fill="#2A0F63" />
-              <rect x="14" y="40" width="32" height="46" rx="11" fill="#6A3CF0" />
-              <circle cx="64" cy="58" r="16" fill="#FFFFFF" stroke="#1F5FBF" strokeWidth="4" />
-              <line x1="75" y1="70" x2="88" y2="83" stroke="#1E293B" strokeWidth="5" strokeLinecap="round" />
-            </g>
-            {[365, 395, 425, 455, 485].map((px, i) => (
-              <g key={px} transform={`translate(${px}, ${265 - i * 4})`}>
-                <circle cx="0" cy="0" r="5" fill="#78350F" />
-                <circle cx="-5" cy="-6" r="2.2" fill="#78350F" />
-                <circle cx="0" cy="-7" r="2.2" fill="#78350F" />
-                <circle cx="5" cy="-6" r="2.2" fill="#78350F" />
-              </g>
-            ))}
-          </>
-        )}
-
-        {id === 5 && (
-          <>
-            {/* Riya smiling warmly discovering Bruno sleeping behind the pot */}
-            <g transform="translate(390, 152)">
-              <g className="stage-bob">
-                <circle cx="30" cy="24" r="19" fill="#FDBA74" />
-                <path d="M11 22 C11 2, 49 2, 49 22" fill="#2A0F63" />
-                <path d="M23 32 Q30 38 37 32" stroke="#9A3412" strokeWidth="2.4" fill="none" />
-                <rect x="13" y="43" width="34" height="54" rx="12" fill="#6A3CF0" />
-                <text x="58" y="22" fontSize="22">💛</text>
-              </g>
-            </g>
-            {/* Bruno curled up sleeping right behind pot */}
-            <g transform="translate(555, 244)">
-              <ellipse cx="26" cy="22" rx="24" ry="15" fill="#B4682A" />
-              <circle cx="14" cy="18" r="13" fill="#D9904E" />
-              <path d="M9 17 Q13 20 17 17" stroke="#1B1238" strokeWidth="2" fill="none" />
-              <text x="26" y="-4" fontFamily="Plus Jakarta Sans, sans-serif" fontSize="15" fontWeight="800" fill="#2A0F63">Zzz</text>
-            </g>
-          </>
-        )}
-      </svg>
-    );
-  };
+  
 
   const allAnswered = STORY_QUESTIONS.every((q) => answers[q.id] === q.correctIndex);
 
@@ -418,7 +255,7 @@ export const N1StoryTheatre: React.FC<N1StoryTheatreProps> = ({ onNextPhase }) =
         </div>
 
         <div key={scene.id} className="animate-pop">
-          {renderVisualScene(scene.id)}
+          <CartoonStoryFrame lessonId="n1" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#6a3cf0" height={300} onClick={() => speech.speak(scene.narration)} />
 
           {/* Speech Bubbles & Visual Caption Strip */}
           <div

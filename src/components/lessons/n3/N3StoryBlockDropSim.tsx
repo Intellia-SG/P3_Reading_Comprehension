@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, Flame, Lightbulb, RotateCcw, Sparkles, Star, Volume2, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, Blocks, BookOpen, Building2, CheckCircle2, Flame, Lightbulb, RotateCcw, Sparkles, Star, Volume2, Zap } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { sfx } from '../../../utils/sfx';
 
 interface N3StoryBlockDropSimProps {
   completedTaskIds: string[];
@@ -171,7 +172,7 @@ export const N3StoryBlockDropSim: React.FC<N3StoryBlockDropSimProps> = ({
       <div className="surface-card" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <span style={{ background: 'linear-gradient(135deg, #0f766e, #6a3cf0)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800 }}>
-            🧱 STORY BLOCK DROP
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><Blocks size={16} />STORY BLOCK DROP</span>
           </span>
           {combo >= 2 && (
             <span className="progress-summary-pill animate-pop" style={{ background: '#fef3c7', color: '#b45309' }}>
@@ -231,7 +232,7 @@ export const N3StoryBlockDropSim: React.FC<N3StoryBlockDropSimProps> = ({
 
       {showHint && (
         <div className="cream-clue-box animate-pop" style={{ margin: 0, padding: '12px 14px' }}>
-          <strong>💡 Pip’s Hint:</strong> {round.hint}
+          <strong><Lightbulb size={15} style={{ verticalAlign: '-2px', marginRight: '5px' }} />Pip’s Hint:</strong> {round.hint}
         </div>
       )}
 
@@ -240,7 +241,7 @@ export const N3StoryBlockDropSim: React.FC<N3StoryBlockDropSimProps> = ({
         <div className="reading-paper-card">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
             <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', textTransform: 'uppercase' }}>
-              📖 Story Passage — {round.title}
+              <BookOpen size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />Story Passage — {round.title}
             </span>
             <button type="button" className="btn-listen" onClick={() => speech.speak(round.passage!.join(' '))}>
               <Volume2 size={15} />
@@ -278,7 +279,10 @@ export const N3StoryBlockDropSim: React.FC<N3StoryBlockDropSimProps> = ({
                       e.dataTransfer.setData('text/plain', block.id);
                       setSelectedBlockId(block.id);
                     }}
-                    onClick={() => setSelectedBlockId(active ? null : block.id)}
+                    onClick={() => {
+                      sfx.pop();
+                      setSelectedBlockId(active ? null : block.id);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') setSelectedBlockId(active ? null : block.id);
                     }}
@@ -298,7 +302,7 @@ export const N3StoryBlockDropSim: React.FC<N3StoryBlockDropSimProps> = ({
             </div>
           ) : (
             <div className="feedback-banner feedback-banner--success animate-pop" style={{ marginTop: 0 }}>
-              <strong>🎉 All blocks locked into the tower!</strong>
+              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><CheckCircle2 size={17} />All blocks locked into the tower!</strong>
               {roundIdx < BLOCK_ROUNDS.length - 1 && (
                 <div style={{ marginTop: '10px' }}>
                   <button type="button" className="btn-main" onClick={() => switchRound(roundIdx + 1)}>
@@ -329,11 +333,11 @@ export const N3StoryBlockDropSim: React.FC<N3StoryBlockDropSimProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-            <span style={{ fontFamily: 'var(--font-heading)', fontSize: '15px', fontWeight: 800, color: roundComplete ? '#14532d' : '#ffffff' }}>
-              🗼 Vertical Timeline Tower
+            <span style={{ fontFamily: 'var(--font-heading)', fontSize: '15px', fontWeight: 800, color: roundComplete ? '#14532d' : '#ffffff', display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+              <Building2 size={17} />Vertical Timeline Tower
             </span>
-            <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: roundComplete ? '#1b7f3b' : '#fde68a' }}>
-              {roundComplete ? '✨ TOWER LIT UP!' : `${lockedIds.length} / ${round.slotLabels.length} Locked`}
+            <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: roundComplete ? '#1b7f3b' : '#fde68a', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              {roundComplete ? <><Sparkles size={14} />TOWER LIT UP!</> : `${lockedIds.length} / ${round.slotLabels.length} Locked`}
             </span>
           </div>
 
@@ -345,7 +349,7 @@ export const N3StoryBlockDropSim: React.FC<N3StoryBlockDropSimProps> = ({
               return (
                 <div
                   key={label}
-                  className={`${shaking ? 'shake-hint' : ''} ${lockedBlock ? 'animate-pop' : ''}`}
+                  className={`${shaking ? 'gm-shake' : ''} ${lockedBlock ? 'gm-brick-snap' : ''}`}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
                     e.preventDefault();
@@ -368,7 +372,8 @@ export const N3StoryBlockDropSim: React.FC<N3StoryBlockDropSimProps> = ({
                       ? `2.5px solid ${lockedBlock.color}`
                       : '2px dashed rgba(201, 184, 255, 0.55)',
                     background: lockedBlock ? '#ffffff' : 'rgba(255, 255, 255, 0.1)',
-                    boxShadow: lockedBlock ? '0 0 18px rgba(134, 239, 172, 0.45)' : undefined,
+                    borderBottomWidth: lockedBlock ? '5px' : '2px',
+                    boxShadow: lockedBlock ? '0 0 18px rgba(134, 239, 172, 0.5)' : undefined,
                     cursor: selectedBlockId && !lockedBlock ? 'pointer' : 'default',
                   }}
                 >

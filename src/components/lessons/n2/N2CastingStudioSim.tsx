@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, Lightbulb, Sparkles, Users, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, BookOpen, CheckCircle2, Lightbulb, Sparkles, Star, Users, Video, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { StageCurtainsOverlay } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface N2CastingStudioSimProps {
   completedTaskIds: string[];
@@ -275,7 +277,7 @@ export const N2CastingStudioSim: React.FC<N2CastingStudioSimProps> = ({
       <div className="reading-paper-card">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
           <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', textTransform: 'uppercase' }}>
-            📖 Read the Story Passage
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}><BookOpen size={14} />Read the Story Passage</span>
           </span>
           <button type="button" className="btn-listen" onClick={() => speech.speak(round.passage)}>
             <Volume2 size={15} />
@@ -352,6 +354,7 @@ export const N2CastingStudioSim: React.FC<N2CastingStudioSimProps> = ({
                       style={{ minHeight: '38px', background: placed ? '#ecfdf5' : '#fff' }}
                       onClick={() => {
                         setPlacedCharIds((prev) => [...prev, c.id]);
+                        sfx.snap();
                         speech.speak(`${c.label} stepped onto the stage!`);
                       }}
                     >
@@ -375,22 +378,26 @@ export const N2CastingStudioSim: React.FC<N2CastingStudioSimProps> = ({
         <div className="sim-card" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div
             style={{
-              borderRadius: '18px',
-              border: '2.5px solid #1f5fbf',
-              minHeight: '210px',
-              padding: '16px',
+              position: 'relative',
+              overflow: 'hidden',
+              borderRadius: '20px',
+              border: '3px solid #1f5fbf',
+              minHeight: '230px',
+              padding: '38px 16px 16px',
               background: activeBg ? activeBg.gradient : 'linear-gradient(180deg, #1e1b4b 0%, #312e81 100%)',
               transition: 'background 0.4s ease',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              boxShadow: '0 14px 28px -14px rgba(31, 95, 191, 0.38)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ background: 'rgba(27,18,56,0.8)', color: '#fff', borderRadius: '999px', padding: '4px 12px', fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: 800 }}>
-                {activeBg ? `${activeBg.emoji} ${activeBg.label}` : '🎥 Stage Setting Empty'}
+            <StageCurtainsOverlay active={true} />
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 3 }}>
+              <span style={{ background: 'rgba(27,18,56,0.8)', color: '#fff', borderRadius: '999px', padding: '4px 12px', fontFamily: 'var(--font-heading)', fontSize: '12px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                {activeBg ? `${activeBg.emoji} ${activeBg.label}` : <><Video size={14} />Stage Setting Empty</>}
               </span>
-              {allPlacedOnStage && <span className="sparkle-burst" style={{ fontSize: '20px' }}>✨🌟✨</span>}
+              {allPlacedOnStage && <span className="sparkle-burst" style={{ display: 'inline-flex', gap: '4px', color: '#facc15' }}><Sparkles size={18} /><Star size={18} fill="#facc15" /></span>}
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '14px', padding: '16px 0' }}>
@@ -404,10 +411,11 @@ export const N2CastingStudioSim: React.FC<N2CastingStudioSimProps> = ({
                   .map((c) => (
                     <div
                       key={c.id}
-                      className="stage-bob animate-pop"
+                      className="stage-bob gm-brick-snap"
                       style={{
-                        background: 'rgba(255,255,255,0.95)',
-                        border: c.isMainCharacter && challengePick === 0 ? '3px solid #f59e0b' : '2px solid #1f5fbf',
+                        background: 'rgba(255,255,255,0.96)',
+                        border: c.isMainCharacter && challengePick === 0 ? '3px solid #f59e0b' : '2.5px solid #1f5fbf',
+                        borderBottomWidth: '5px',
                         boxShadow: c.isMainCharacter && challengePick === 0 ? '0 0 22px rgba(250, 204, 21, 0.85)' : '0 8px 18px rgba(0,0,0,0.16)',
                         borderRadius: '16px',
                         padding: '10px 14px',
@@ -497,7 +505,7 @@ export const N2CastingStudioSim: React.FC<N2CastingStudioSimProps> = ({
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, color: '#1b7f3b' }}>
                 <Award size={17} />
-                <span>BADGE EARNED: 🏅 STORY DIRECTOR</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>BADGE EARNED: <Award size={16} /> STORY DIRECTOR</span>
               </div>
               <h3 style={{ fontSize: '21px', fontWeight: 800 }}>
                 Amazing Casting! You completed “Identifying Characters and Settings”!

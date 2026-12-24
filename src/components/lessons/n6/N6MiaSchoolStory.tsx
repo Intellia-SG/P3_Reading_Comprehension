@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 import { AnimatedEmotionAvatar, EmotionId } from './AnimatedEmotionAvatar';
 
 interface N6MiaSchoolStoryProps {
@@ -192,26 +193,51 @@ export const N6MiaSchoolStory: React.FC<N6MiaSchoolStoryProps> = ({ onNextPhase 
           </div>
         </div>
 
-        <div
-          key={scene.id}
-          className="animate-pop"
-          style={{
-            background: '#ffffff',
-            borderRadius: '20px',
-            border: '2px solid #6a3cf0',
-            padding: '18px',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '20px',
-            flexWrap: 'wrap',
-          }}
-        >
-          <div style={{ textAlign: 'center' }}>
-            <AnimatedEmotionAvatar emotion={scene.miaEmotion} size={170} />
-            <div style={{ marginTop: '6px', fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#6a3cf0', textTransform: 'uppercase' }}>
-              Mia feels: {scene.miaEmotion}
+        <div key={scene.id} className="animate-pop" style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <CartoonStoryFrame
+            lessonId="n6"
+            sceneId={scene.id}
+            badge={scene.badge}
+            title={scene.title}
+            accentColor="#6a3cf0"
+            height={285}
+            onClick={() => speech.speak(scene.narration)}
+            extraOverlay={
+              <div
+                style={{
+                  position: 'absolute',
+                  right: '14px',
+                  bottom: '14px',
+                  zIndex: 4,
+                  background: 'rgba(255,255,255,0.92)',
+                  borderRadius: '999px',
+                  padding: '6px',
+                  boxShadow: '0 8px 20px rgba(27,18,56,0.28)',
+                  border: '2.5px solid #6a3cf0',
+                }}
+              >
+                <AnimatedEmotionAvatar emotion={scene.miaEmotion} size={96} />
+              </div>
+            }
+          />
+
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '20px',
+              border: '2px solid #6a3cf0',
+              padding: '18px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '20px',
+              flexWrap: 'wrap',
+            }}
+          >
+            <div style={{ textAlign: 'center' }}>
+              <div style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#6a3cf0', textTransform: 'uppercase', background: '#f3efff', padding: '6px 12px', borderRadius: '999px' }}>
+                Mia feels: {scene.miaEmotion}
+              </div>
             </div>
-          </div>
 
           <div style={{ flex: 1, minWidth: '240px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
@@ -237,6 +263,7 @@ export const N6MiaSchoolStory: React.FC<N6MiaSchoolStoryProps> = ({ onNextPhase 
             >
               💬 <strong>{scene.dialogue.speaker}:</strong> {scene.dialogue.line}
             </button>
+          </div>
           </div>
         </div>
 

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, CheckCircle2, RotateCw, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, CheckCircle2, MessageCircle, RotateCw, ScrollText, Sparkles, Theater, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
 import { AnimatedEmotionAvatar, EmotionId } from './AnimatedEmotionAvatar';
+import { sfx } from '../../../utils/sfx';
 
 interface N6MoodMaskStudioSimProps {
   completedTaskIds: string[];
@@ -178,7 +179,7 @@ export const N6MoodMaskStudioSim: React.FC<N6MoodMaskStudioSimProps> = ({
       <div className="surface-card" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <span style={{ background: 'linear-gradient(135deg, #6a3cf0, #be185d)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800 }}>
-            🎭 MOOD MASK STUDIO
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}><Theater size={16} />MOOD MASK STUDIO</span>
           </span>
           <span className="eyebrow-pill" style={{ marginBottom: 0 }}>{ch.typeLabel}</span>
         </div>
@@ -209,8 +210,8 @@ export const N6MoodMaskStudioSim: React.FC<N6MoodMaskStudioSimProps> = ({
       {/* Passage + Voice Clip */}
       <div className="reading-paper-card">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
-          <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', textTransform: 'uppercase' }}>
-            📜 Dialogue &amp; Action Clue ({ch.characterName})
+          <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: '#78350f', textTransform: 'uppercase', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <ScrollText size={14} />Dialogue &amp; Action Clue ({ch.characterName})
           </span>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <button type="button" className="btn-listen" onClick={() => speech.speak(ch.snippet)}>
@@ -220,10 +221,17 @@ export const N6MoodMaskStudioSim: React.FC<N6MoodMaskStudioSimProps> = ({
             <button
               type="button"
               className="btn-listen"
-              style={{ borderColor: '#6a3cf0', color: '#6a3cf0' }}
-              onClick={() => speech.speak(ch.audioClip)}
+              style={{ borderColor: '#6a3cf0', color: '#6a3cf0', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              onClick={() => {
+                sfx.pop();
+                speech.speak(ch.audioClip);
+              }}
             >
-              <Volume2 size={14} />
+              <span className="gm-eq-bars" aria-hidden="true" style={{ height: '16px' }}>
+                <span className="gm-eq-bar" style={{ animationDelay: '0s', width: '3px' }} />
+                <span className="gm-eq-bar" style={{ animationDelay: '0.18s', width: '3px' }} />
+                <span className="gm-eq-bar" style={{ animationDelay: '0.36s', width: '3px' }} />
+              </span>
               <span>Play Voice Clip</span>
             </button>
           </div>
@@ -257,6 +265,7 @@ export const N6MoodMaskStudioSim: React.FC<N6MoodMaskStudioSimProps> = ({
                   type="button"
                   disabled={maskLocked}
                   onClick={() => {
+                    sfx.tick();
                     setDialIndex(idx);
                     setFeedback(null);
                   }}
@@ -291,7 +300,7 @@ export const N6MoodMaskStudioSim: React.FC<N6MoodMaskStudioSimProps> = ({
         <div className="sim-card" style={{ display: 'flex', flexDirection: 'column', gap: '12px', justifyContent: 'center' }}>
           {!maskLocked ? (
             <div style={{ textAlign: 'center', padding: '24px 12px', color: 'var(--color-muted)' }}>
-              <div style={{ fontSize: '44px', marginBottom: '8px' }}>💭</div>
+              <MessageCircle size={44} color="#c9b8ff" style={{ marginBottom: '8px' }} />
               <h3 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '6px' }}>Thought Bubbles Locked</h3>
               <p style={{ margin: 0, fontSize: '15.5px' }}>
                 First rotate the Emotion Dial on the left and lock the matching emotion mask for {ch.characterName}!
@@ -329,7 +338,7 @@ export const N6MoodMaskStudioSim: React.FC<N6MoodMaskStudioSimProps> = ({
                         }
                       }}
                     >
-                      <span>💭 {tb.text}</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}><MessageCircle size={17} color="#6a3cf0" />{tb.text}</span>
                       {thoughtPick !== null && isPicked && tb.isCorrect && <CheckCircle2 size={18} />}
                     </button>
                   );

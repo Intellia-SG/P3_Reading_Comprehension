@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface N2MagicForestStoryProps {
   onNextPhase: () => void;
@@ -147,104 +148,7 @@ export const N2MagicForestStory: React.FC<N2MagicForestStoryProps> = ({ onNextPh
     });
   };
 
-  const renderForestSceneSvg = (id: number) => {
-    const bgSky = id === 3 ? '#CCFBF1' : id === 5 ? '#FEFCE8' : '#E0F2FE';
-    return (
-      <svg viewBox="0 0 640 320" className="w-full" style={{ borderRadius: '18px', border: '2px solid #99f6e4', background: bgSky }}>
-        <rect width="640" height="320" fill={bgSky} />
-        <circle cx="560" cy="54" r="30" fill="#FDE047" />
-        <path d="M0 225 Q180 205 360 225 T640 215 L640 320 L0 320 Z" fill="#86EFAC" />
-
-        {/* Trees framing the Magic Forest setting */}
-        {[30, 535].map((tx, idx) => (
-          <g key={tx} transform={`translate(${tx}, 72)`}>
-            <rect x="24" y="75" width="24" height="90" rx="6" fill="#78350F" />
-            <circle cx="36" cy="52" r="52" fill={idx === 0 ? '#15803D' : '#0F766E'} />
-            <circle cx="20" cy="40" r="6" fill="#FDE047" />
-            <circle cx="50" cy="60" r="5" fill="#FDE047" />
-          </g>
-        ))}
-
-        {/* Scene-Specific Setting Element */}
-        {id === 2 && (
-          <g transform="translate(425, 118)">
-            <rect x="12" y="55" width="84" height="16" rx="6" fill="#92400E" />
-            {/* Talking Squirrel */}
-            <ellipse cx="48" cy="38" rx="16" ry="18" fill="#D97706" />
-            <circle cx="48" cy="18" r="12" fill="#F59E0B" />
-            <path d="M62 42 Q88 18 76 6" stroke="#B45309" strokeWidth="12" strokeLinecap="round" fill="none" />
-            <polygon points="38,8 48,-2 58,8" fill="#16A34A" />
-          </g>
-        )}
-
-        {id === 3 && (
-          <g transform="translate(335, 70)">
-            <path d="M40 20 L150 20 L168 185 L22 185 Z" fill="#64748B" />
-            <rect x="64" y="20" width="62" height="165" fill="#38BDF8" />
-            <line x1="80" y1="30" x2="80" y2="175" stroke="#E0F2FE" strokeWidth="4" strokeDasharray="10 8" />
-            <line x1="108" y1="40" x2="108" y2="175" stroke="#E0F2FE" strokeWidth="4" strokeDasharray="8 10" />
-            <ellipse cx="95" cy="195" rx="95" ry="24" fill="#0EA5E9" />
-            <path d="M46 168 A48 48 0 0 1 144 168" fill="none" stroke="#F43F5E" strokeWidth="5" />
-            <path d="M52 168 A42 42 0 0 1 138 168" fill="none" stroke="#FACC15" strokeWidth="5" />
-          </g>
-        )}
-
-        {id === 4 && (
-          <g transform="translate(260, 178)">
-            <path d="M0 40 Q130 65 260 40 L260 110 L0 110 Z" fill="#38BDF8" />
-            <path d="M35 45 Q130 8 225 45" stroke="#92400E" strokeWidth="14" fill="none" />
-            <path d="M35 30 Q130 -6 225 30" stroke="#B45309" strokeWidth="5" fill="none" />
-          </g>
-        )}
-
-        {id === 5 && (
-          <g transform="translate(150, 224)">
-            {[0, 55, 110, 165, 220, 275, 330].map((fx, i) => (
-              <g key={fx} transform={`translate(${fx}, ${i % 2 === 0 ? 8 : 22})`}>
-                <line x1="12" y1="36" x2="12" y2="10" stroke="#15803D" strokeWidth="3.5" />
-                <circle cx="12" cy="10" r="11" fill={i % 3 === 0 ? '#EC4899' : i % 3 === 1 ? '#FACC15' : '#8B5CF6'} />
-                <circle cx="12" cy="10" r="4" fill="#FFFBEB" />
-              </g>
-            ))}
-          </g>
-        )}
-
-        {/* Maya, Aarav & Coco in every scene */}
-        <g transform={id === 4 ? 'translate(135, 160)' : 'translate(145, 148)'}>
-          {/* Maya */}
-          <g transform="translate(0, 0)">
-            <g className="stage-bob">
-              <circle cx="24" cy="20" r="16" fill="#FDBA74" />
-              <path d="M8 18 C8 2, 40 2, 40 18" fill="#2A0F63" />
-              <rect x="10" y="36" width="28" height="44" rx="10" fill="#6A3CF0" />
-              <rect x="12" y="80" width="9" height="22" rx="4" fill="#1E293B" />
-              <rect x="27" y="80" width="9" height="22" rx="4" fill="#1E293B" />
-            </g>
-          </g>
-          {/* Aarav */}
-          <g transform="translate(56, 2)">
-            <g className="stage-bob">
-              <circle cx="24" cy="20" r="16" fill="#FDBA74" />
-              <path d="M8 16 C8 3, 40 3, 40 16" fill="#1E293B" />
-              <rect x="10" y="36" width="28" height="44" rx="10" fill="#0F766E" />
-              <rect x="12" y="80" width="9" height="22" rx="4" fill="#1E293B" />
-              <rect x="27" y="80" width="9" height="22" rx="4" fill="#1E293B" />
-            </g>
-          </g>
-          {/* Coco the white rabbit */}
-          <g transform={id === 4 ? 'translate(160, 42)' : 'translate(114, 58)'}>
-            <g className="stage-bob">
-              <ellipse cx="18" cy="26" rx="15" ry="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
-              <circle cx="28" cy="15" r="10" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
-              <ellipse cx="24" cy="2" rx="3.5" ry="9" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
-              <ellipse cx="32" cy="3" rx="3.5" ry="9" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
-              <circle cx="31" cy="14" r="2" fill="#1B1238" />
-            </g>
-          </g>
-        </g>
-      </svg>
-    );
-  };
+  
 
   return (
     <div className="animate-pop" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -352,7 +256,7 @@ export const N2MagicForestStory: React.FC<N2MagicForestStoryProps> = ({ onNextPh
         </div>
 
         <div key={scene.id} className="animate-pop">
-          {renderForestSceneSvg(scene.id)}
+          <CartoonStoryFrame lessonId="n2" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#1f5fbf" height={300} onClick={() => speech.speak(scene.narration)} />
 
           <div style={{ marginTop: '14px', background: '#ffffff', borderRadius: '18px', border: '2px solid #1f5fbf', padding: '16px 18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '8px' }}>

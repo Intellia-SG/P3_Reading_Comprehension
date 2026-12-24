@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Award, CheckCircle2, KeyRound, Lightbulb, Lock, LockOpen, Search, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Award, CheckCircle2, DoorOpen, KeyRound, Lightbulb, Lock, LockOpen, ScrollText, Search, Sparkles, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
 import { PipMascot } from '../../illustrations/PipMascot';
+import { EscapeDoorSvg } from '../../illustrations/GameArt';
+import { sfx } from '../../../utils/sfx';
 
 interface N5LockKeyEscapeSimProps {
   completedTaskIds: string[];
@@ -204,8 +206,8 @@ export const N5LockKeyEscapeSim: React.FC<N5LockKeyEscapeSimProps> = ({
       {/* Escape Room HUD */}
       <div className="surface-card" style={{ padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-          <span style={{ background: 'linear-gradient(135deg, #be185d, #6a3cf0)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800 }}>
-            🔐 LOCK &amp; KEY ESCAPE
+          <span style={{ background: 'linear-gradient(135deg, #be185d, #6a3cf0)', color: '#fff', borderRadius: '12px', padding: '6px 12px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+            <KeyRound size={16} />LOCK &amp; KEY ESCAPE
           </span>
           <span className="eyebrow-pill" style={{ marginBottom: 0, color: '#be185d', background: '#fce7f3' }}>
             {room.roomName}
@@ -228,7 +230,7 @@ export const N5LockKeyEscapeSim: React.FC<N5LockKeyEscapeSimProps> = ({
                 }}
                 onClick={() => resetRoom(idx)}
               >
-                {done ? `🔓 Room ${r.roomNum}` : `🔒 Room ${r.roomNum}`}
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>{done ? <LockOpen size={14} /> : <Lock size={14} />}Room {r.roomNum}</span>
               </button>
             );
           })}
@@ -241,7 +243,7 @@ export const N5LockKeyEscapeSim: React.FC<N5LockKeyEscapeSimProps> = ({
 
       {showHint && (
         <div className="cream-clue-box animate-pop" style={{ margin: 0, padding: '12px 14px' }}>
-          <strong>💡 Pip’s Hint:</strong> {room.hint}
+          <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}><Lightbulb size={15} />Pip’s Hint:</strong> {room.hint}
         </div>
       )}
 
@@ -261,7 +263,7 @@ export const N5LockKeyEscapeSim: React.FC<N5LockKeyEscapeSimProps> = ({
         <div style={{ background: 'rgba(255,255,255,0.92)', borderRadius: '18px', padding: '16px', border: '1.5px solid var(--color-line)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
             <span style={{ fontFamily: 'var(--font-heading)', fontSize: '13px', fontWeight: 800, color: room.borderColor, textTransform: 'uppercase' }}>
-              📜 Escape Clue Passage
+              <ScrollText size={14} style={{ verticalAlign: '-2px', marginRight: '5px' }} />Escape Clue Passage
             </span>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button type="button" className="btn-listen" onClick={() => speech.speak(room.passage)}>
@@ -310,10 +312,12 @@ export const N5LockKeyEscapeSim: React.FC<N5LockKeyEscapeSimProps> = ({
                     className={`btn-option ${problemSolved && opt.isCorrect ? 'btn-option--correct' : ''}`}
                     onClick={() => {
                       if (opt.isCorrect) {
+                        sfx.correct();
                         setProblemSolved(true);
                         setFeedback({ ok: true, msg: 'Problem Lock cracked! Now select the right Solution Key below.' });
                         speech.speak('Problem identified! Now pick the matching solution key.');
                       } else {
+                        sfx.wrong();
                         setFeedback({ ok: false, msg: 'Look again at the passage—what actually went wrong?' });
                         speech.speak('Look again at what went wrong in the passage.');
                       }
@@ -345,10 +349,12 @@ export const N5LockKeyEscapeSim: React.FC<N5LockKeyEscapeSimProps> = ({
                         className={`btn-option ${shaking ? 'shake-hint' : ''} ${isSelected ? 'btn-option--correct' : ''}`}
                         onClick={() => {
                           if (k.isCorrect) {
+                            sfx.snap();
                             setSelectedKeyId(k.id);
                             setFeedback({ ok: true, msg: `🗝️ Key selected! Now move "${k.label}" through the maze on the right to unlock the door!` });
                             speech.speak(`Great key! Now move it through the maze to unlock the door.`);
                           } else {
+                            sfx.wobble();
                             setFunnyShakeId(k.id);
                             window.setTimeout(() => setFunnyShakeId(null), 400);
                             setFeedback({ ok: false, msg: k.funnyFail });
@@ -391,9 +397,13 @@ export const N5LockKeyEscapeSim: React.FC<N5LockKeyEscapeSimProps> = ({
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <h3 style={{ fontSize: '17.5px', fontWeight: 800 }}>Step 3: Key Maze to the Exit Door</h3>
-              <span style={{ fontSize: '13px', fontWeight: 800, color: doorUnlocked ? '#1b7f3b' : '#5d5878' }}>
-                {doorUnlocked ? '🔓 UNLOCKED!' : chosenKey ? 'Guide key → 🚪' : 'Locked'}
+              <span style={{ fontSize: '13px', fontWeight: 800, color: doorUnlocked ? '#1b7f3b' : '#5d5878', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                {doorUnlocked ? <><LockOpen size={14} />UNLOCKED!</> : chosenKey ? <><DoorOpen size={14} />Guide key to Exit</> : <><Lock size={14} />Locked</>}
               </span>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'center', background: 'linear-gradient(180deg, #f8fafc 0%, #ede9fe 100%)', borderRadius: '16px', padding: '10px' }}>
+              <EscapeDoorSvg unlocked={doorUnlocked} problemLocked={problemSolved} shaking={Boolean(funnyShakeId)} />
             </div>
 
             {/* 3x4 Maze Grid */}
@@ -486,7 +496,7 @@ export const N5LockKeyEscapeSim: React.FC<N5LockKeyEscapeSimProps> = ({
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: 'var(--font-heading)', fontSize: '13.5px', fontWeight: 800, color: '#1b7f3b' }}>
                 <Award size={17} />
-                <span>BADGE EARNED: 🔑 PROBLEM SOLVER</span>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>BADGE EARNED: <KeyRound size={15} /> PROBLEM SOLVER</span>
               </div>
               <h3 style={{ fontSize: '21px', fontWeight: 800 }}>
                 Escape Complete! You solved all 3 Problem &amp; Solution Rooms!

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Pause, Play, RotateCcw, SkipBack, SkipForward, Umbrella, Volume2 } from 'lucide-react';
 import { speech } from '../../../utils/speech';
+import { CartoonStoryFrame } from '../../illustrations/CartoonStoryFrame';
 
 interface N4GardenerStoryProps {
   onNextPhase: () => void;
@@ -113,63 +114,7 @@ export const N4GardenerStory: React.FC<N4GardenerStoryProps> = ({ onNextPhase })
     });
   };
 
-  const renderGardenSvg = (id: number) => (
-    <svg viewBox="0 0 640 310" className="w-full" style={{ borderRadius: '18px', border: '2px solid #fcd34d', background: '#ECFDF5' }}>
-      <rect width="640" height="310" fill="#ECFDF5" />
-      <circle cx="560" cy="56" r="30" fill="#FDE047" />
-      <rect y="205" width="640" height="105" fill="#86EFAC" />
-      {/* Soil Patch */}
-      <rect x="150" y="210" width="350" height="72" rx="14" fill="#92400E" />
-
-      {/* Sam */}
-      <g transform="translate(72, 128)">
-        <g className="stage-bob">
-          <circle cx="30" cy="24" r="19" fill="#FDBA74" />
-          <path d="M11 20 C11 3, 49 3, 49 20" fill="#1E293B" />
-          <rect x="13" y="43" width="34" height="52" rx="12" fill="#0F766E" />
-          <rect x="16" y="95" width="11" height="24" rx="4" fill="#1E293B" />
-          <rect x="33" y="95" width="11" height="24" rx="4" fill="#1E293B" />
-        </g>
-      </g>
-
-      {/* Progressive Garden Growth */}
-      {id >= 2 &&
-        [200, 275, 350, 425].map((sx) => <ellipse key={sx} cx={sx} cy="244" rx="9" ry="6" fill="#FDE68A" />)}
-
-      {id === 3 && (
-        <g transform="translate(135, 146)">
-          <rect x="10" y="14" width="44" height="34" rx="8" fill="#0EA5E9" />
-          <path d="M54 24 L82 10 L86 18 L54 34 Z" fill="#0284C7" />
-          {[92, 104, 116].map((wx) => (
-            <line key={wx} x1={wx} y1="22" x2={wx + 8} y2="55" stroke="#38BDF8" strokeWidth="3" strokeDasharray="4 4" />
-          ))}
-        </g>
-      )}
-
-      {id === 4 &&
-        [200, 275, 350, 425].map((sx) => (
-          <g key={sx} transform={`translate(${sx}, 178)`}>
-            <line x1="0" y1="36" x2="0" y2="8" stroke="#15803D" strokeWidth="5" />
-            <ellipse cx="-10" cy="14" rx="10" ry="6" fill="#22C55E" />
-            <ellipse cx="10" cy="10" rx="10" ry="6" fill="#22C55E" />
-          </g>
-        ))}
-
-      {id === 5 && (
-        <>
-          {[200, 275, 350, 425].map((sx, i) => (
-            <g key={sx} transform={`translate(${sx}, 136)`}>
-              <line x1="0" y1="78" x2="0" y2="20" stroke="#15803D" strokeWidth="6" />
-              <circle cx="0" cy="18" r="18" fill={i % 2 === 0 ? '#FACC15' : '#EC4899'} />
-              <circle cx="0" cy="18" r="7" fill="#78350F" />
-            </g>
-          ))}
-          <text x="235" y="112" fontSize="30">🦋</text>
-          <text x="380" y="102" fontSize="28">🦋</text>
-        </>
-      )}
-    </svg>
-  );
+  
 
   return (
     <div className="animate-pop" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -228,7 +173,7 @@ export const N4GardenerStory: React.FC<N4GardenerStoryProps> = ({ onNextPhase })
         </div>
 
         <div key={scene.id} className="animate-pop">
-          {renderGardenSvg(scene.id)}
+          <CartoonStoryFrame lessonId="n4" sceneId={scene.id} badge={scene.badge} title={scene.title} accentColor="#b45309" height={300} onClick={() => speech.speak(scene.narration)} />
           <div style={{ marginTop: '14px', background: '#ffffff', borderRadius: '18px', border: '2px solid #b45309', padding: '16px 18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
               <h3 style={{ fontSize: '20px', fontWeight: 800 }}>{scene.title}</h3>
