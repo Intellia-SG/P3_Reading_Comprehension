@@ -59,8 +59,8 @@ const KITE_SCENES: KiteScene[] = [
     pausePredict: {
       prompt: '⏸️ PAUSE & PREDICT: Meera is older, taller, and carrying a long pole. What will probably happen next?',
       options: [
-        { text: 'Meera will use the long pole carefully to lift and retrieve Aarav’s kite safely.', isLogical: true },
         { text: 'Meera will bury the kite string in the grass.', isLogical: false },
+        { text: 'Meera will use the long pole carefully to lift and retrieve Aarav’s kite safely.', isLogical: true },
       ],
       clueFeedback: 'Great clue reading! Having a tall older sister with a long curved pole points to retrieving the kite safely!',
     },
