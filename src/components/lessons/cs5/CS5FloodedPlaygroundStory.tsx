@@ -81,22 +81,22 @@ const QUESTIONS = [
     id: 'q2',
     question: '2. What happened to the playground?',
     options: [
-      'Wide muddy puddles collected and flooded it.',
-      'It turned completely dry and dusty.',
       'It filled up with thick winter snow.',
+      'It turned completely dry and dusty.',
+      'Wide muddy puddles collected and flooded it.',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: 'Effect: Water collected in wide muddy puddles across the playground and swings!',
   },
   {
     id: 'q3',
     question: '3. Why could students not play football?',
     options: [
-      'Because the flooded playground was too wet and slippery to play safely.',
       'Because the football rolled onto the roof.',
+      'Because the flooded playground was too wet and slippery to play safely.',
       'Because nobody liked football.',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: 'Cause: The wet, slippery, flooded ground made outdoor football unsafe!',
   },
 ];
