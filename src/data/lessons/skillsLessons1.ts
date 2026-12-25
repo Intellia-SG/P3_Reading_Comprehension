@@ -79,11 +79,11 @@ export const SKILLS_LESSONS_1: Lesson[] = [
           checkpoint: {
             question: 'Why did Tom share his umbrella? (Inferential)',
             options: [
-              'Mrs. Lee was getting wet in the rain and did not have an umbrella.',
               'Tom forgot how to hold his umbrella.',
+              'Mrs. Lee was getting wet in the rain and did not have an umbrella.',
               'It had already stopped raining.',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             explanation: 'Holding a paper bag over her hair shows Mrs. Lee had no umbrella in the rain!',
           },
         },
@@ -131,8 +131,8 @@ export const SKILLS_LESSONS_1: Lesson[] = [
         knowledgeText: 'Families hide with cake and balloons in the dark for surprise birthday parties.',
         missingSlot: 'conclusion',
         options: [
-          { id: 'o1', text: 'His family threw Leo a surprise birthday party.', isCorrect: true },
           { id: 'o2', text: 'Everyone went to sleep early.', isCorrect: false },
+          { id: 'o1', text: 'His family threw Leo a surprise birthday party.', isCorrect: true },
         ],
       },
     ],
@@ -206,8 +206,8 @@ export const SKILLS_LESSONS_1: Lesson[] = [
             question: 'Why did the family enjoy the zoo trip?',
             options: [
               'Because watching all the playful animals together was unforgettable.',
-              'Because they stayed inside the station all day.',
               'Because it rained heavily.',
+              'Because they stayed inside the station all day.',
             ],
             correctIndex: 0,
             explanation: 'WHY asks for a reason—Look for "because watching all the playful animals together was unforgettable"!',
@@ -326,8 +326,8 @@ export const SKILLS_LESSONS_1: Lesson[] = [
           ],
           checkpoint: {
             question: 'Which word describes something very large?',
-            options: ['Enormous', 'Tiny', 'Cheerful'],
-            correctIndex: 0,
+            options: ['Cheerful', 'Tiny', 'Enormous'],
+            correctIndex: 2,
             explanation: 'Comparing the tree trunk to a school bus shows that enormous means huge!',
           },
         },
@@ -361,8 +361,8 @@ export const SKILLS_LESSONS_1: Lesson[] = [
         contextBoxText: 'The swift cheetah dashed faster than any other cat.',
         highlightedWord: 'swift',
         options: [
-          { id: 'c1', label: 'Fast', emoji: '🐆', isCorrect: true },
           { id: 'c2', label: 'Lazy', emoji: '🦥', isCorrect: false },
+          { id: 'c1', label: 'Fast', emoji: '🐆', isCorrect: true },
         ],
       },
       {
@@ -449,11 +449,11 @@ export const SKILLS_LESSONS_1: Lesson[] = [
           checkpoint: {
             question: 'Look at the clue: "His older sister Meera hurried over holding a long broomstick." What will probably happen next?',
             options: [
+              'They will leave the kite in the tree.',
               'Meera will use the long broomstick to lift and retrieve Aarav’s kite safely.',
               'Aarav will climb thin branches by himself.',
-              'They will leave the kite in the tree.',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             explanation: 'A long pole and an older sister are strong clues pointing to a safe kite rescue!',
           },
         },
@@ -481,8 +481,8 @@ export const SKILLS_LESSONS_1: Lesson[] = [
         hint: 'Follow where the grape juice drops lead!',
         explanation: 'Ben followed the clues to Mrs. Goh at the library!',
         options: [
-          { id: 'c1', label: 'Follow the grape-juice drops to the library', emoji: '🥪', isCorrect: true },
           { id: 'c2', label: 'Climb onto the roof', emoji: '🏫', isCorrect: false },
+          { id: 'c1', label: 'Follow the grape-juice drops to the library', emoji: '🥪', isCorrect: true },
         ],
       },
       {
@@ -493,8 +493,8 @@ export const SKILLS_LESSONS_1: Lesson[] = [
         hint: 'Tiny three-toed prints near seeds point to a bird!',
         explanation: 'Grandma and Maya safely fed and cared for the little bird!',
         options: [
-          { id: 'c1', label: 'A small garden bird walked into the shed', emoji: '🐾', isCorrect: true },
           { id: 'c2', label: 'An elephant walked into the shed', emoji: '🐘', isCorrect: false },
+          { id: 'c1', label: 'A small garden bird walked into the shed', emoji: '🐾', isCorrect: true },
         ],
       },
     ],
