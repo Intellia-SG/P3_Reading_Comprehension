@@ -52,9 +52,9 @@ const ESCAPE_ROOMS: RoomDef[] = [
       { id: 'p2', text: 'The puppy forgot how to bark.', isCorrect: false },
     ],
     keys: [
+      { id: 'k3', label: 'Winter Wool Scarf', emoji: '🧣', isCorrect: false, funnyFail: 'Silly! A warm wool scarf makes a panting puppy even hotter!' },
       { id: 'k1', label: 'Fresh Water Bowl', emoji: '💧', isCorrect: true, funnyFail: '' },
       { id: 'k2', label: 'Toy Skateboard', emoji: '🛹', isCorrect: false, funnyFail: 'Boing! A skateboard zooms away—Milo still needs a drink!' },
-      { id: 'k3', label: 'Winter Wool Scarf', emoji: '🧣', isCorrect: false, funnyFail: 'Silly! A warm wool scarf makes a panting puppy even hotter!' },
     ],
     mazeGrid: [
       [1, 1, 0, 0],
@@ -83,9 +83,9 @@ const ESCAPE_ROOMS: RoomDef[] = [
       { id: 'p2', text: 'The library ran out of bookshelves.', isCorrect: false },
     ],
     keys: [
-      { id: 'k1', label: 'Check Window Bench & Lost-and-Found', emoji: '🔎', isCorrect: true, funnyFail: '' },
       { id: 'k2', label: 'Bake a Chocolate Cake', emoji: '🎂', isCorrect: false, funnyFail: 'Yum, cake! But baking will not find Maya’s missing library book!' },
       { id: 'k3', label: 'Hide Under the Desk', emoji: '🙈', isCorrect: false, funnyFail: 'Whoops! Hiding under a desk leaves the book still missing!' },
+      { id: 'k1', label: 'Check Window Bench & Lost-and-Found', emoji: '🔎', isCorrect: true, funnyFail: '' },
     ],
     mazeGrid: [
       [1, 0, 0, 0],
@@ -110,8 +110,8 @@ const ESCAPE_ROOMS: RoomDef[] = [
     },
     problemQuestion: 'What is the Problem Lock inside Room 3?',
     problemOptions: [
-      { id: 'p1', text: 'The plant is stuck in the dark and not getting sunlight.', isCorrect: true },
       { id: 'p2', text: 'The cupboard is painted green.', isCorrect: false },
+      { id: 'p1', text: 'The plant is stuck in the dark and not getting sunlight.', isCorrect: true },
     ],
     keys: [
       { id: 'k1', label: 'Move Plant to Sunny Window', emoji: '☀️', isCorrect: true, funnyFail: '' },
