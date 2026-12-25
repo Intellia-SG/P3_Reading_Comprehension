@@ -14,8 +14,8 @@ const CASTLE_DOORS = [
     solutionTitle: 'Water the plant.',
     solutionEmoji: '🚿',
     options: [
-      { id: 'o1', label: '🚿 Water the plant with fresh water', isCorrect: true },
       { id: 'o2', label: '🎸 Play loud music to the pot', isCorrect: false },
+      { id: 'o1', label: '🚿 Water the plant with fresh water', isCorrect: true },
       { id: 'o3', label: '🧊 Put the plant inside a freezer', isCorrect: false },
     ],
     explanation: 'Dry soil means the plant is thirsty—watering the plant gives its roots moisture to stand tall again!',
@@ -28,8 +28,8 @@ const CASTLE_DOORS = [
     solutionEmoji: '🖊️',
     options: [
       { id: 'o1', label: '🖍️ Sharpen it or use another pencil', isCorrect: true },
-      { id: 'o2', label: '🍞 Put butter on the broken tip', isCorrect: false },
       { id: 'o3', label: '🙈 Hide your notebook under the chair', isCorrect: false },
+      { id: 'o2', label: '🍞 Put butter on the broken tip', isCorrect: false },
     ],
     explanation: 'Sharpening the broken pencil (or picking another pencil) fixes the problem right away so you can keep writing!',
   },
@@ -49,8 +49,8 @@ const DISCOVER_CARDS = [
     id: 'p2',
     problem: '🥛 Problem: Leo accidentally knocks over a glass of milk on the kitchen table.',
     options: [
-      { id: 's1', text: 'Grab a clean cloth or paper towels and wipe it up', ok: true },
       { id: 's2', text: 'Pour more milk onto the floor', ok: false },
+      { id: 's1', text: 'Grab a clean cloth or paper towels and wipe it up', ok: true },
     ],
     feedback: 'Wiping it up with a cloth cleans the spill neatly before it drips!',
   },
