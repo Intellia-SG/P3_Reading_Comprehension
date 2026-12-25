@@ -67,26 +67,26 @@ const QUESTIONS = [
   {
     id: 'q2',
     question: '2. What happens first?',
-    options: ['The paper is folded in half.', 'The boat is placed in water.', 'The bottom edges are folded upwards.'],
-    correctIndex: 0,
+    options: ['The bottom edges are folded upwards.', 'The paper is folded in half.', 'The boat is placed in water.'],
+    correctIndex: 1,
     explanation: 'After collecting the paper, the first folding step is folding the paper neatly in half.',
   },
   {
     id: 'q3',
     question: '3. What should we fold next (after folding in half)?',
-    options: ['Fold the top two corners towards the centre.', 'Crumple the paper into a ball.', 'Cut off the corners.'],
-    correctIndex: 0,
+    options: ['Cut off the corners.', 'Crumple the paper into a ball.', 'Fold the top two corners towards the centre.'],
+    correctIndex: 2,
     explanation: 'Next (Step 3), fold the top two corners towards the centre to form a triangle peak.',
   },
   {
     id: 'q4',
     question: '4. What does the finished boat look like?',
     options: [
-      'A bright blue lightweight boat with crisp folds and a tall triangular sail',
       'A round green ball made of clay',
       'A heavy wooden ship with three motors',
+      'A bright blue lightweight boat with crisp folds and a tall triangular sail',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: 'The description passage explains it is bright blue, lightweight, with crisp folds and a tall triangular sail!',
   },
 ];
