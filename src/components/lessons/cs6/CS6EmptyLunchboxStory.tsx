@@ -63,30 +63,30 @@ const QUESTIONS = [
   {
     id: 'q1',
     question: '1. What did Sara discover?',
-    options: ['Her lunchbox was completely empty.', 'Her school bag was locked in the garden.', 'She had packed two sandwiches.'],
-    correctIndex: 0,
+    options: ['Her school bag was locked in the garden.', 'She had packed two sandwiches.', 'Her lunchbox was completely empty.'],
+    correctIndex: 2,
     explanation: 'Scene 2 shows Sara opened her lunchbox and discovered it was completely empty!',
   },
   {
     id: 'q2',
     question: '2. What clues were present?',
     options: [
-      'An empty lunchbox, golden crumbs on the table, and her smiling little brother with a crumb on his chin.',
       'A wet umbrella and muddy boots.',
+      'An empty lunchbox, golden crumbs on the table, and her smiling little brother with a crumb on his chin.',
       'A torn kite stuck in a banyan tree.',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: 'Notice all three clues: empty lunchbox + crumb trail + smiling Sam!',
   },
   {
     id: 'q3',
     question: '3. What can we conclude?',
     options: [
-      'Sara’s little brother Sam ate the sandwich.',
-      'A bird flew through the window and stole the bag.',
       'Sara forgot to buy a lunchbox.',
+      'A bird flew through the window and stole the bag.',
+      'Sara’s little brother Sam ate the sandwich.',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: 'Every clue points directly to Sam eating the sandwich!',
   },
   {
@@ -94,8 +94,8 @@ const QUESTIONS = [
     question: '4. Which details support our conclusion?',
     options: [
       'The crumb trail led straight to Sam, who was smiling and had a crumb on his chin.',
-      'It was a sunny afternoon.',
       'Sara owned a red school bag.',
+      'It was a sunny afternoon.',
     ],
     correctIndex: 0,
     explanation: 'Strong conclusions ALWAYS point back to exact supporting details from the story!',
