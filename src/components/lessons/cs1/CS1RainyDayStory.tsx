@@ -70,7 +70,7 @@ const QUESTIONS = [
     id: 'q1',
     typeLabel: '🔎 Literal Question',
     question: '1. What did Tom see outside?',
-    options: ['Dark clouds filling the sky', 'A rainbow over the playground', 'Snow falling on the trees'],
+    options: ['Dark clouds filling the sky', 'Snow falling on the trees', 'A rainbow over the playground'],
     correctIndex: 0,
     explanation: 'Literal! Scene 1 states directly: "Tom looked outside his bedroom window and saw thick dark clouds."',
   },
@@ -78,8 +78,8 @@ const QUESTIONS = [
     id: 'q2',
     typeLabel: '🔎 Literal Question',
     question: '2. Who brought the umbrella?',
-    options: ['Tom’s mother', 'Tom’s neighbour Mrs. Lee', 'The bus driver'],
-    correctIndex: 0,
+    options: ['Tom’s neighbour Mrs. Lee', 'Tom’s mother', 'The bus driver'],
+    correctIndex: 1,
     explanation: 'Literal! Scene 3 tells us directly: "his mother brought a sturdy bright yellow umbrella."',
   },
   {
@@ -87,11 +87,11 @@ const QUESTIONS = [
     typeLabel: '🥽 Inferential Question',
     question: '3. Why did Tom share his umbrella?',
     options: [
-      'Because Mrs. Lee was standing in the rain with no umbrella and needed help staying dry',
-      'Because Tom wanted to throw away his umbrella',
       'Because the sun was shining too brightly',
+      'Because Tom wanted to throw away his umbrella',
+      'Because Mrs. Lee was standing in the rain with no umbrella and needed help staying dry',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: 'Inferential! Seeing Mrs. Lee shield her hair with a paper bag gives us the clue that she had no umbrella and was getting wet.',
   },
   {
@@ -99,11 +99,11 @@ const QUESTIONS = [
     typeLabel: '🥽 Inferential Question',
     question: '4. How do we know it was raining?',
     options: [
+      'Tom put on his sunglasses',
       'Tom heard raindrops falling, silver puddles formed, and Mrs. Lee covered her hair from water',
       'A weather report played on the radio',
-      'Tom put on his sunglasses',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: 'Inferential + Text Clues! Hearing raindrops, seeing puddles on the steps, and watching Mrs. Lee block water prove it was raining!',
   },
 ];
