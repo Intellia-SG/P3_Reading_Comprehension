@@ -28,6 +28,21 @@ export function saveProgress(map: ProgressMap): void {
   }
 }
 
+export function clearProgress(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function resetLessonRecord(map: ProgressMap, lessonId: string): ProgressMap {
+  if (!(lessonId in map)) return map;
+  const next = { ...map };
+  delete next[lessonId];
+  return next;
+}
+
 export function getLessonRecord(map: ProgressMap, lessonId: string): LessonProgressRecord {
   return map[lessonId] ?? EMPTY_RECORD;
 }
