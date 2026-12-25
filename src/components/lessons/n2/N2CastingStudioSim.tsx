@@ -91,10 +91,10 @@ const CASTING_ROUNDS: CastingRound[] = [
       title: 'Stage Placement Check',
       prompt: 'Both characters are on the School Playground! Which statement is true about this scene?',
       options: [
-        'Characters: Lily & her brother | Setting: School playground',
         'Characters: Football & school | Setting: Lily',
+        'Characters: Lily & her brother | Setting: School playground',
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation: 'Lily and her brother are the people (characters), and the school playground is the place (setting)!',
     },
   },
@@ -131,11 +131,11 @@ const CASTING_ROUNDS: CastingRound[] = [
       title: '✨ Main Character Spotlight Round',
       prompt: 'Shine the Spotlight on the MAIN CHARACTER who leads this hike:',
       options: [
-        'Zara (she leads the hike up Emerald Hill)',
         'The wooden lookout tower (an object)',
         'Sunrise (the time setting)',
+        'Zara (she leads the hike up Emerald Hill)',
       ],
-      correctIndex: 0,
+      correctIndex: 2,
       explanation: 'Spotlight on Zara! She is the main character leading the hike, while Milo and the ranger support her.',
     },
   },
@@ -173,8 +173,8 @@ const CASTING_ROUNDS: CastingRound[] = [
       prompt: 'As Setting Detective, choose BOTH Where and When this story takes place:',
       options: [
         'Where: Cosy kitchen · When: Rainy afternoon',
-        'Where: Sunny beach · When: Midnight',
         'Where: School playground · When: Morning',
+        'Where: Sunny beach · When: Midnight',
       ],
       correctIndex: 0,
       explanation: 'Brilliant detective work! Setting includes BOTH place (cosy kitchen) and time (rainy afternoon).',
@@ -414,9 +414,9 @@ export const N2CastingStudioSim: React.FC<N2CastingStudioSimProps> = ({
                       className="stage-bob gm-brick-snap"
                       style={{
                         background: 'rgba(255,255,255,0.96)',
-                        border: c.isMainCharacter && challengePick === 0 ? '3px solid #f59e0b' : '2.5px solid #1f5fbf',
+                        border: c.isMainCharacter && challengePick === round.specialChallenge.correctIndex ? '3px solid #f59e0b' : '2.5px solid #1f5fbf',
                         borderBottomWidth: '5px',
-                        boxShadow: c.isMainCharacter && challengePick === 0 ? '0 0 22px rgba(250, 204, 21, 0.85)' : '0 8px 18px rgba(0,0,0,0.16)',
+                        boxShadow: c.isMainCharacter && challengePick === round.specialChallenge.correctIndex ? '0 0 22px rgba(250, 204, 21, 0.85)' : '0 8px 18px rgba(0,0,0,0.16)',
                         borderRadius: '16px',
                         padding: '10px 14px',
                         textAlign: 'center',
