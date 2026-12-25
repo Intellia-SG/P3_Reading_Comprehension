@@ -97,14 +97,14 @@ const CHECKPOINTS = [
   {
     id: 'c1',
     question: '1. Who explored the forest?',
-    options: ['Maya, Aarav, and their rabbit Coco', 'Only a talking squirrel', 'A lion and a bear'],
-    correctIndex: 0,
+    options: ['A lion and a bear', 'Only a talking squirrel', 'Maya, Aarav, and their rabbit Coco'],
+    correctIndex: 2,
     explanation: 'Three friends—Maya, Aarav, and their rabbit Coco—explored the Magic Forest together!',
   },
   {
     id: 'c2',
     question: '2. Which animal did they meet?',
-    options: ['A green crocodile', 'A talking squirrel', 'A sleepy owl'],
+    options: ['A sleepy owl', 'A talking squirrel', 'A green crocodile'],
     correctIndex: 1,
     explanation: 'In Scene 2, they met a cheerful talking squirrel beside the mossy oak tree.',
   },
@@ -118,8 +118,8 @@ const CHECKPOINTS = [
   {
     id: 'c4',
     question: '4. Who discovered the hidden wooden bridge?',
-    options: ['The talking squirrel', 'Coco the rabbit', 'A postman'],
-    correctIndex: 1,
+    options: ['A postman', 'The talking squirrel', 'Coco the rabbit'],
+    correctIndex: 2,
     explanation: 'In Scene 4, Coco hopped behind the tall ferns and discovered the hidden wooden bridge!',
   },
 ];
