@@ -64,22 +64,22 @@ const QUESTIONS = [
     id: 'q1',
     question: '1. What shows that animals live in the tree?',
     options: [
-      'Round holes in the trunk, singing sparrows, and a squirrel carrying an acorn inside a hole.',
       'The park bench beside the path.',
+      'Round holes in the trunk, singing sparrows, and a squirrel carrying an acorn inside a hole.',
       'Maya wearing yellow trainers.',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: 'All three details provide strong text evidence that wildlife lives right inside the tree!',
   },
   {
     id: 'q2',
     question: '2. Which sentence proves that birds are nearby?',
     options: [
-      '"Listening quietly, they heard tiny sparrows singing together above their heads."',
       '"Maya and Liam walked along the quiet trail."',
       '"The squirrel carried an acorn."',
+      '"Listening quietly, they heard tiny sparrows singing together above their heads."',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: 'Hearing tiny sparrows singing above directly proves birds are nearby!',
   },
   {
