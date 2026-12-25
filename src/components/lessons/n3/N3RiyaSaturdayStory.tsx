@@ -69,15 +69,15 @@ const STORY_QUESTIONS = [
   {
     id: 'q1',
     question: '1. What did Riya do first?',
-    options: ['She woke up and brushed her teeth.', 'She baked a cake.', 'She went to sleep.'],
-    correctIndex: 0,
+    options: ['She baked a cake.', 'She woke up and brushed her teeth.', 'She went to sleep.'],
+    correctIndex: 1,
     explanation: 'At 8:00 AM (First), Riya woke up and brushed her teeth.',
   },
   {
     id: 'q2',
     question: '2. Where did she go after breakfast?',
-    options: ['To the library', 'To the park with her brother', 'To the supermarket'],
-    correctIndex: 1,
+    options: ['To the park with her brother', 'To the library', 'To the supermarket'],
+    correctIndex: 0,
     explanation: 'Right after breakfast (Scene 3), Riya visited the park with her brother!',
   },
   {
@@ -90,8 +90,8 @@ const STORY_QUESTIONS = [
   {
     id: 'q4',
     question: '4. What did she do before sleeping?',
-    options: ['She rode a bicycle.', 'She read a book.', 'She brushed the floor.'],
-    correctIndex: 1,
+    options: ['She read a book.', 'She brushed the floor.', 'She rode a bicycle.'],
+    correctIndex: 0,
     explanation: 'Finally, before sleeping, Riya read a book in bed!',
   },
 ];
