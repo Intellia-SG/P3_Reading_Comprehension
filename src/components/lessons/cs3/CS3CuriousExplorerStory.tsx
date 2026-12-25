@@ -81,26 +81,26 @@ const QUESTIONS = [
   {
     id: 'vq1',
     question: '1. Which word describes something very large?',
-    options: ['Enormous', 'Tiny', 'Cheerful'],
-    correctIndex: 0,
+    options: ['Tiny', 'Cheerful', 'Enormous'],
+    correctIndex: 2,
     explanation: 'Scene 2 tells us the banyan tree stretched wider than a school bus—so ENORMOUS means very large!',
   },
   {
     id: 'vq2',
     question: '2. How did Nina feel after walking for a long time?',
-    options: ['Exhausted (very tired)', 'Hungry for ice cream', 'Angry at the bluebird'],
-    correctIndex: 0,
+    options: ['Hungry for ice cream', 'Angry at the bluebird', 'Exhausted (very tired)'],
+    correctIndex: 2,
     explanation: 'Scene 4 clues ("yawned deeply", "flopped onto a mossy log to catch her breath") tell us EXHAUSTED means very tired!',
   },
   {
     id: 'vq3',
     question: '3. What clues helped you understand the word "discover"?',
     options: [
-      '"brushed aside thick green vines" + "a hidden sparkling waterfall that no one had seen before"',
       '"whistled a happy tune"',
+      '"brushed aside thick green vines" + "a hidden sparkling waterfall that no one had seen before"',
       '"no bigger than a single grain of rice"',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: 'Brushing aside vines to reveal something hidden shows that DISCOVER means finding something for the first time!',
   },
 ];
