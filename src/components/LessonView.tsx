@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowLeft, BookOpen, CheckCircle2, PlayCircle, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, PlayCircle, RotateCcw, Sparkles } from 'lucide-react';
 import { Lesson, LessonProgressRecord, PhaseId, Topic } from '../types/curriculum';
 import { speech } from '../utils/speech';
 import { IntroductionPhase } from './phases/IntroductionPhase';
@@ -71,6 +71,7 @@ interface LessonViewProps {
   onTaskSolved: (taskId: string) => void;
   onBackToTopic: () => void;
   onNextLesson: () => void;
+  onRequestResetLesson: () => void;
 }
 
 export const LessonView: React.FC<LessonViewProps> = ({
@@ -84,6 +85,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
   onTaskSolved,
   onBackToTopic,
   onNextLesson,
+  onRequestResetLesson,
 }) => {
   const switchPhase = (next: PhaseId) => {
     speech.stop();
@@ -152,7 +154,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             {record.completed ? (
               <span
                 className="progress-summary-pill"
@@ -166,6 +168,15 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 Tasks: {record.completedTaskIds.length}/{lesson.simulationTasks.length}
               </span>
             )}
+            <button
+              type="button"
+              className="btn-outline btn-reset-lesson"
+              onClick={onRequestResetLesson}
+              title={`Reset progress for ${lesson.title}`}
+            >
+              <RotateCcw size={15} />
+              <span>Reset Lesson</span>
+            </button>
           </div>
         </div>
 
