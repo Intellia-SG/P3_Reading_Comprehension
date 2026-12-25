@@ -80,19 +80,19 @@ const CHECKPOINTS = [
   {
     id: 'q1',
     question: '1. How did Mia feel before entering the classroom?',
-    options: ['Nervous', 'Angry', 'Sleepy'],
-    correctIndex: 0,
+    options: ['Sleepy', 'Nervous', 'Angry'],
+    correctIndex: 1,
     explanation: 'In Scene 1, Mia clutched her backpack with a fluttering heart because she felt nervous.',
   },
   {
     id: 'q2',
     question: '2. Why was she nervous?',
     options: [
-      'Because it was a brand-new school and she did not know any classmates yet.',
-      'Because she lost her raincoat.',
       'Because she did not like drawing.',
+      'Because she lost her raincoat.',
+      'Because it was a brand-new school and she did not know any classmates yet.',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation: 'Being in a new school without knowing anyone made Mia feel nervous.',
   },
   {
@@ -109,8 +109,8 @@ const CHECKPOINTS = [
   {
     id: 'q4',
     question: '4. How did she feel at the end?',
-    options: ['Happy and confident', 'Worried and lonely', 'Frightened'],
-    correctIndex: 0,
+    options: ['Frightened', 'Happy and confident', 'Worried and lonely'],
+    correctIndex: 1,
     explanation: 'By Scene 5, Mia skipped out smiling, feeling happy and confident!',
   },
 ];
