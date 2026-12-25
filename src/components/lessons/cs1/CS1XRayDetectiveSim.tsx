@@ -78,9 +78,9 @@ const CASES: InvestigationCase[] = [
         targetClueIds: ['l1-s2'],
         cluePrompt: 'Equip the Highlighter Lens and tap the sentence that states where Sara left her sketchbook!',
         options: [
-          { id: 'a', text: 'Beside the drinking fountain near the art room', isCorrect: true },
-          { id: 'b', text: 'Under a wooden table in the canteen', isCorrect: false },
           { id: 'c', text: 'Inside Amir’s blue school bag', isCorrect: false },
+          { id: 'b', text: 'Under a wooden table in the canteen', isCorrect: false },
+          { id: 'a', text: 'Beside the drinking fountain near the art room', isCorrect: true },
         ],
         hint: 'Look for a literal answer—use the yellow Highlighter Lens and check the middle sentence!',
         evidenceFeedback: 'Exact match! The sentence states directly: "beside the drinking fountain near the art room."',
@@ -169,9 +169,9 @@ const CASES: InvestigationCase[] = [
         targetClueIds: ['l3-s1'],
         cluePrompt: 'Equip the Highlighter Lens and tap the exact sentence stating the departure time!',
         options: [
-          { id: 'a', text: 'At exactly 3:00 PM', isCorrect: true },
           { id: 'b', text: 'At 9:00 AM', isCorrect: false },
           { id: 'c', text: 'After dinner at night', isCorrect: false },
+          { id: 'a', text: 'At exactly 3:00 PM', isCorrect: true },
         ],
         hint: 'Use the Highlighter Lens on Sentence 1 to find the printed time.',
         evidenceFeedback: 'Nice Literal highlight! Dad’s exact time ("3:00 PM") is written right in the first sentence.',
@@ -183,9 +183,9 @@ const CASES: InvestigationCase[] = [
         targetClueIds: ['l3-s2', 'l3-s3', 'l3-s4'],
         cluePrompt: 'Equip X-Ray Goggles and scan/tap ALL 3 hidden clues before solving the mystery!',
         options: [
+          { id: 'c', text: 'The family was hiding from a spider.', isCorrect: false },
           { id: 'a', text: 'His family was throwing Leo a surprise birthday party!', isCorrect: true },
           { id: 'b', text: 'Everyone forgot the electricity bill and went to sleep.', isCorrect: false },
-          { id: 'c', text: 'The family was hiding from a spider.', isCorrect: false },
         ],
         hint: 'Use X-Ray Goggles to collect all 3 clues: balloons + 9-candle cake + whispering "Shhh!" in the dark.',
         evidenceFeedback: 'Master Detective! Balloons + cake with 9 candles + hiding in the dark = a surprise birthday party for Leo!',
