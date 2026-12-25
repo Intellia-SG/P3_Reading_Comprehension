@@ -68,8 +68,8 @@ const CHAMBERS: ChamberDef[] = [
     ],
     miniFactCheck: {
       question: 'Vault Unlock Check: Which statement about dolphins is TRUE?',
-      options: ['Dolphins breathe air at the surface through a blowhole.', 'Dolphins have eight arms.', 'Dolphins live in desert trees.'],
-      correctIndex: 0,
+      options: ['Dolphins live in desert trees.', 'Dolphins have eight arms.', 'Dolphins breathe air at the surface through a blowhole.'],
+      correctIndex: 2,
       explanation: 'Correct! Chamber 1 Unlocked—dolphins are mammals that breathe air through a blowhole!',
     },
     hint: 'Flip the 3 animal cards above first, then collect ONLY the 3 real facts stated in the passage!',
@@ -93,8 +93,8 @@ const CHAMBERS: ChamberDef[] = [
     ],
     miniFactCheck: {
       question: 'Vault Unlock Check: What builds a coral reef?',
-      options: ['Tiny living marine animals called corals', 'Plastic LEGO bricks', 'Falling snowflakes'],
-      correctIndex: 0,
+      options: ['Falling snowflakes', 'Tiny living marine animals called corals', 'Plastic LEGO bricks'],
+      correctIndex: 1,
       explanation: 'Chamber 2 Unlocked! Coral reefs are built by tiny living coral animals.',
     },
     hint: 'Look for the 3 true facts about corals, reef fish, and seagrass meadows.',
