@@ -53,8 +53,8 @@ const INVESTIGATIONS: Investigation[] = [
     ],
     conclusions: [
       { id: 'b1', text: 'Sam ate Sara’s sandwich.', isCorrect: true, feedback: 'CASE CLOSED! All three clues (empty box + crumb trail + smiling Sam) support this conclusion!' },
-      { id: 'b2', text: 'Sara forgot to pack any lunch today.', isCorrect: false, feedback: 'Not supported! The crumb trail proves there WAS a sandwich before someone ate it.' },
       { id: 'b3', text: 'A dog jumped through the window.', isCorrect: false, feedback: 'Not supported! The crumbs lead straight to smiling Sam—not to a dog or window.' },
+      { id: 'b2', text: 'Sara forgot to pack any lunch today.', isCorrect: false, feedback: 'Not supported! The crumb trail proves there WAS a sandwich before someone ate it.' },
     ],
   },
   {
@@ -71,8 +71,8 @@ const INVESTIGATIONS: Investigation[] = [
     ],
     conclusions: [
       { id: 'ub1', text: 'Dad left for work in the rain and took the umbrella.', isCorrect: true, feedback: 'CASE CLOSED! Missing shoes + heavy rain + missing umbrella all fit together cleanly!' },
-      { id: 'ub2', text: 'Dad is still asleep upstairs.', isCorrect: false, feedback: 'Not supported! His missing work shoes show he already left the house.' },
       { id: 'ub3', text: 'It is sunny and dry outdoors.', isCorrect: false, feedback: 'Not supported! The passage states rain is tapping heavily on the roof.' },
+      { id: 'ub2', text: 'Dad is still asleep upstairs.', isCorrect: false, feedback: 'Not supported! His missing work shoes show he already left the house.' },
     ],
   },
   {
@@ -88,9 +88,9 @@ const INVESTIGATIONS: Investigation[] = [
       { id: 'g3', emoji: '🚿', label: 'Hose stretched by open tap' },
     ],
     conclusions: [
+      { id: 'gb3', text: 'Nobody has touched the garden in a month.', isCorrect: false, feedback: 'Not supported! The freshly soaked soil and open tap prove someone used it very recently!' },
       { id: 'gb1', text: 'Someone recently watered the garden using the hose.', isCorrect: true, feedback: 'CASE CLOSED! Sunny sky + soaked soil + hose by an open tap prove the garden was watered with the hose!' },
       { id: 'gb2', text: 'A giant snowstorm froze the yard.', isCorrect: false, feedback: 'Not supported! Fresh water droplets and sunshine do not match a snowstorm.' },
-      { id: 'gb3', text: 'Nobody has touched the garden in a month.', isCorrect: false, feedback: 'Not supported! The freshly soaked soil and open tap prove someone used it very recently!' },
     ],
   },
 ];
