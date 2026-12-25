@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, BookOpen, Home, Layers, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, BookOpen, Home, Layers, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { speech } from '../utils/speech';
 
 interface HeaderProps {
@@ -10,6 +10,7 @@ interface HeaderProps {
   onGoTopics: () => void;
   onGoBack: () => void;
   onGoAllLessons: () => void;
+  onRequestResetAll: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -20,6 +21,7 @@ export const Header: React.FC<HeaderProps> = ({
   onGoTopics,
   onGoBack,
   onGoAllLessons,
+  onRequestResetAll,
 }) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
@@ -77,6 +79,16 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <BookOpen size={16} />
             <span>All Lessons</span>
+          </button>
+
+          <button
+            type="button"
+            className="nav-pill-btn nav-pill-btn--reset"
+            onClick={onRequestResetAll}
+            title="Reset all saved lesson progress"
+          >
+            <RotateCcw size={15} />
+            <span>Reset</span>
           </button>
 
           <button
