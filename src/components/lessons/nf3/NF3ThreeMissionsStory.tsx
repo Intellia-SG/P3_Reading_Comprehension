@@ -11,22 +11,22 @@ const QUESTIONS = [
   {
     id: 'q1',
     question: '1. Which text teaches facts?',
-    options: ['Text 1: Planets & the Solar System', 'Text 2: Chef Cottontail the Rabbit', 'Text 3: Keep Our School Clean Poster'],
-    correctIndex: 0,
+    options: ['Text 2: Chef Cottontail the Rabbit', 'Text 1: Planets & the Solar System', 'Text 3: Keep Our School Clean Poster'],
+    correctIndex: 1,
     explanation: 'Text 1 teaches real scientific facts about the eight planets orbiting the Sun—its purpose is to INFORM!',
   },
   {
     id: 'q2',
     question: '2. Which text tells an entertaining story?',
-    options: ['Text 1: Planets & the Solar System', 'Text 2: Chef Cottontail the Rabbit', 'Text 3: Keep Our School Clean Poster'],
-    correctIndex: 1,
+    options: ['Text 1: Planets & the Solar System', 'Text 3: Keep Our School Clean Poster', 'Text 2: Chef Cottontail the Rabbit'],
+    correctIndex: 2,
     explanation: 'Text 2 tells a funny story about a rabbit wearing a chef hat—its purpose is to ENTERTAIN!',
   },
   {
     id: 'q3',
     question: '3. Which text tries to convince readers?',
-    options: ['Text 1: Planets & the Solar System', 'Text 2: Chef Cottontail the Rabbit', 'Text 3: Keep Our School Clean Poster'],
-    correctIndex: 2,
+    options: ['Text 3: Keep Our School Clean Poster', 'Text 1: Planets & the Solar System', 'Text 2: Chef Cottontail the Rabbit'],
+    correctIndex: 0,
     explanation: 'Text 3 is a school poster encouraging students to throw litter in bins—its purpose is to PERSUADE!',
   },
 ];
