@@ -63,15 +63,15 @@ const CHECKPOINTS = [
   {
     id: 'q1',
     question: '1. How did Maya’s class travel to the museum? (Pick the COMPLETE sentence)',
-    options: ['Maya’s class travelled to the museum by school bus.', 'By school bus.', 'Travelled by bus'],
-    correctIndex: 0,
+    options: ['By school bus.', 'Travelled by bus', 'Maya’s class travelled to the museum by school bus.'],
+    correctIndex: 2,
     explanation: 'Starts with a capital letter, includes Subject + Verb ("Maya’s class travelled"), and ends with a full stop!',
   },
   {
     id: 'q2',
     question: '2. What did Maya see in the Great Hall?',
-    options: ['Maya saw a towering dinosaur skeleton in the Great Hall.', 'A dinosaur skeleton.', 'In the Great Hall'],
-    correctIndex: 0,
+    options: ['In the Great Hall', 'Maya saw a towering dinosaur skeleton in the Great Hall.', 'A dinosaur skeleton.'],
+    correctIndex: 1,
     explanation: 'Full sentence mirrors the question ("Maya saw...") and makes complete sense alone!',
   },
   {
@@ -79,8 +79,8 @@ const CHECKPOINTS = [
     question: '3. Why was Robo-Spark Maya’s favourite exhibit?',
     options: [
       'Robo-Spark was Maya’s favourite exhibit because it could wave its arms and answer science riddles.',
-      'Because it answered riddles.',
       'Science riddles and waving',
+      'Because it answered riddles.',
     ],
     correctIndex: 0,
     explanation: 'Complete Why-answers mirror the question before adding "because..."!',
