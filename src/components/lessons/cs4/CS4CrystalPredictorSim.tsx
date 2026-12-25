@@ -90,14 +90,6 @@ const ADVENTURES: CrystalAdventure[] = [
         hint: 'Look at BOTH tools Aarav has: a dry towel AND a name tag with a phone number!',
         choices: [
           {
-            id: 'k2-ok',
-            label: 'Aarav will dry the puppy gently and ask Meera to call the owner’s number.',
-            isLogical: true,
-            panelTitle: '💛 Warm Ending Revealed!',
-            panelText: 'Aarav wrapped the puppy in his towel, and Meera rang the phone number on the tag so the grateful owner came right over!',
-            clueExplain: 'Combining clues (shivering + towel + phone tag) led to the most logical outcome!',
-          },
-          {
             id: 'k2-w1',
             label: 'The puppy will pull out an umbrella and drive away in a bus.',
             isLogical: false,
@@ -112,6 +104,14 @@ const ADVENTURES: CrystalAdventure[] = [
             panelTitle: '🌫️ Crystal Mist! Opposite Clue...',
             panelText: 'Aarav is kind and careful—throwing a clean towel in mud contradicts the clues!',
             clueExplain: 'Think what helps a shivering puppy!',
+          },
+          {
+            id: 'k2-ok',
+            label: 'Aarav will dry the puppy gently and ask Meera to call the owner’s number.',
+            isLogical: true,
+            panelTitle: '💛 Warm Ending Revealed!',
+            panelText: 'Aarav wrapped the puppy in his towel, and Meera rang the phone number on the tag so the grateful owner came right over!',
+            clueExplain: 'Combining clues (shivering + towel + phone tag) led to the most logical outcome!',
           },
         ],
       },
@@ -132,6 +132,14 @@ const ADVENTURES: CrystalAdventure[] = [
         hint: 'What will Ben do when he sees a fresh trail of grape juice leading towards the stairs?',
         choices: [
           {
+            id: 'l1-w2',
+            label: 'Ben will forget he was hungry and go to sleep on his desk.',
+            isLogical: false,
+            panelTitle: '🌫️ Crystal Mist! Unlikely Choice...',
+            panelText: 'Seeing a fresh clue trail motivates Ben to search, not nap!',
+            clueExplain: 'Think about character motivation.',
+          },
+          {
             id: 'l1-ok',
             label: 'Ben will follow the grape-juice drops down towards the library.',
             isLogical: true,
@@ -146,14 +154,6 @@ const ADVENTURES: CrystalAdventure[] = [
             panelTitle: '🌫️ Crystal Mist! Random Guess...',
             panelText: 'There are no whales on the school roof—and the juice trail clearly points towards the library!',
             clueExplain: 'Follow the trail clue!',
-          },
-          {
-            id: 'l1-w2',
-            label: 'Ben will forget he was hungry and go to sleep on his desk.',
-            isLogical: false,
-            panelTitle: '🌫️ Crystal Mist! Unlikely Choice...',
-            panelText: 'Seeing a fresh clue trail motivates Ben to search, not nap!',
-            clueExplain: 'Think about character motivation.',
           },
         ],
       },
@@ -207,20 +207,20 @@ const ADVENTURES: CrystalAdventure[] = [
         hint: 'What animal makes tiny three-toed tracks near a bird feeder?',
         choices: [
           {
-            id: 'm1-ok',
-            label: 'A small garden bird walked from the seed feeder inside the wooden shed.',
-            isLogical: true,
-            panelTitle: '🔎 Logical Clue Deduction!',
-            panelText: 'Maya peeked quietly inside the shed and saw a little brown mynah perched beside scattered sunflower seeds!',
-            clueExplain: 'Tiny three-toed prints + fallen bird feeder point directly to a bird inside the shed!',
-          },
-          {
             id: 'm1-w1',
             label: 'An elephant tiptoed secretly into the tiny shed.',
             isLogical: false,
             panelTitle: '🌫️ Crystal Mist! Size Clues...',
             panelText: 'Elephants have huge round footprints—not tiny three-toed tracks!',
             clueExplain: 'Check the footprint size and shape clues.',
+          },
+          {
+            id: 'm1-ok',
+            label: 'A small garden bird walked from the seed feeder inside the wooden shed.',
+            isLogical: true,
+            panelTitle: '🔎 Logical Clue Deduction!',
+            panelText: 'Maya peeked quietly inside the shed and saw a little brown mynah perched beside scattered sunflower seeds!',
+            clueExplain: 'Tiny three-toed prints + fallen bird feeder point directly to a bird inside the shed!',
           },
           {
             id: 'm1-w2',
@@ -240,14 +240,6 @@ const ADVENTURES: CrystalAdventure[] = [
         hint: 'Grandma brought food and water to help the wet bird recover!',
         choices: [
           {
-            id: 'm2-ok',
-            label: 'Grandma and Maya will place the seed and water nearby quietly and give the bird space to rest.',
-            isLogical: true,
-            panelTitle: '🌿 Gentle Care Outcome!',
-            panelText: 'The little bird sipped water, snacked on seeds until the sun warmed its feathers, and then fluttered happily back to the trees!',
-            clueExplain: 'Clues (wet feathers + seed + water + quiet pointing) point to a gentle, caring rescue!',
-          },
-          {
             id: 'm2-w1',
             label: 'Maya will bang two pots loudly to scare the bird right away.',
             isLogical: false,
@@ -262,6 +254,14 @@ const ADVENTURES: CrystalAdventure[] = [
             panelTitle: '🌫️ Crystal Mist! Unkind Guess...',
             panelText: 'Wild birds belong outside once rested and dry!',
             clueExplain: 'Check why Grandma brought water and seeds.',
+          },
+          {
+            id: 'm2-ok',
+            label: 'Grandma and Maya will place the seed and water nearby quietly and give the bird space to rest.',
+            isLogical: true,
+            panelTitle: '🌿 Gentle Care Outcome!',
+            panelText: 'The little bird sipped water, snacked on seeds until the sun warmed its feathers, and then fluttered happily back to the trees!',
+            clueExplain: 'Clues (wet feathers + seed + water + quiet pointing) point to a gentle, caring rescue!',
           },
         ],
       },
