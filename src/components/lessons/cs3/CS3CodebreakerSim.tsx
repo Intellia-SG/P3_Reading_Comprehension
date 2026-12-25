@@ -65,9 +65,9 @@ const LEVELS: CodeLevel[] = [
         pictureClue: '❄️ 🧣 😊 (Snug scarf on a snowy day!)',
         contextClue: 'woollen scarf while icy snow fell',
         options: [
-          { word: 'Warm', isCorrect: true },
-          { word: 'Broken', isCorrect: false },
           { word: 'Loud', isCorrect: false },
+          { word: 'Broken', isCorrect: false },
+          { word: 'Warm', isCorrect: true },
         ],
         hint: 'You wear woollen scarves in falling snow to stay comfortable and warm!',
         explanation: 'Code cracked! "Cosy" means comfortably WARM and snug!',
@@ -87,9 +87,9 @@ const LEVELS: CodeLevel[] = [
         afterWord: ' cheetah dashed across the grassy field faster than any other cat.',
         contextClue: 'dashed... faster than any other cat',
         options: [
+          { word: 'Heavy', isCorrect: false },
           { word: 'Fast', isCorrect: true },
           { word: 'Lazy', isCorrect: false },
-          { word: 'Heavy', isCorrect: false },
         ],
         hint: 'Scan the surrounding words: "dashed" and "faster than any other cat"!',
         explanation: 'Vault unlocked! "Faster than any other cat" proves "swift" means very FAST!',
@@ -124,8 +124,8 @@ const LEVELS: CodeLevel[] = [
         contextClue: 'kept one foot back on the dry tiles',
         options: [
           { word: 'Unwilling', isCorrect: true },
-          { word: 'Thrilled', isCorrect: false },
           { word: 'Forgetful', isCorrect: false },
+          { word: 'Thrilled', isCorrect: false },
         ],
         hint: 'Think: if Leo keeps one foot back on the dry tiles instead of jumping right in, how does he feel?',
         explanation: 'Master Decode! Keeping one foot back shows Leo was UNWILLING or hesitant ("reluctant")!',
@@ -137,8 +137,8 @@ const LEVELS: CodeLevel[] = [
         afterWord: ' field had no green grass or blooming flowers left.',
         contextClue: 'no green grass or blooming flowers left',
         options: [
-          { word: 'Empty', isCorrect: true },
           { word: 'Crowded', isCorrect: false },
+          { word: 'Empty', isCorrect: true },
           { word: 'Musical', isCorrect: false },
         ],
         hint: 'Weeks without rain left "no green grass or blooming flowers" in the field!',
