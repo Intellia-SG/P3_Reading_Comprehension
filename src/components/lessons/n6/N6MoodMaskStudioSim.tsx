@@ -70,9 +70,9 @@ const CHALLENGES: StudioChallenge[] = [
     correctEmotion: 'excited',
     thoughtQuestion: 'Why does Leo feel EXCITED (rather than nervous)? Pick the right Thought Bubble:',
     thoughtBubbles: [
-      { id: 't1', text: '“I trained hard and can’t wait to run—look at me grinning and cheering!”', isCorrect: true },
-      { id: 't2', text: '“My legs feel wobbly and I want to hide under a blanket.”', isCorrect: false },
       { id: 't3', text: '“I forgot to bring my running shoes.”', isCorrect: false },
+      { id: 't2', text: '“My legs feel wobbly and I want to hide under a blanket.”', isCorrect: false },
+      { id: 't1', text: '“I trained hard and can’t wait to run—look at me grinning and cheering!”', isCorrect: true },
     ],
     evidenceExplanation: 'Bouncing on his toes, pumping both fists, and grinning broadly show excitement rather than fear!',
   },
@@ -94,8 +94,8 @@ const CHALLENGES: StudioChallenge[] = [
     thoughtQuestion: 'Pick the Thought Bubble explaining Maya’s motivation and change in feeling:',
     thoughtBubbles: [
       { id: 't1', text: '“I was worried about eating alone, so Priya inviting me made my worry disappear!”', isCorrect: true },
-      { id: 't2', text: '“I am upset because I dropped my sandwich.”', isCorrect: false },
       { id: 't3', text: '“I want to run a marathon tomorrow.”', isCorrect: false },
+      { id: 't2', text: '“I am upset because I dropped my sandwich.”', isCorrect: false },
     ],
     evidenceExplanation: 'Letting out a calm breath with a warm smile after her worry ended proves Maya felt Relieved!',
   },
