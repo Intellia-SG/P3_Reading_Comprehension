@@ -46,9 +46,9 @@ const CATCH_ROUNDS: CatchRound[] = [
     topic: 'Bees',
     speedPxPerSec: 34,
     umbrellas: [
-      { id: 'u1-a', text: 'Bees are important insects.', isCorrectMainIdea: true, wrongReason: '' },
-      { id: 'u1-b', text: 'Bees are colourful toys.', isCorrectMainIdea: false, wrongReason: 'Bees are living insects, not plastic toys!' },
       { id: 'u1-c', text: 'Bees live only in water.', isCorrectMainIdea: false, wrongReason: 'Bees fly in the air and live in hives, not underwater!' },
+      { id: 'u1-b', text: 'Bees are colourful toys.', isCorrectMainIdea: false, wrongReason: 'Bees are living insects, not plastic toys!' },
+      { id: 'u1-a', text: 'Bees are important insects.', isCorrectMainIdea: true, wrongReason: '' },
     ],
     raindrops: [
       { id: 'b1', text: 'Bees help pollinate flowers.', emoji: '🌸', isSupportingDetail: true, whySupports: 'Pollinating flowers helps fruit and plants grow!' },
@@ -64,8 +64,8 @@ const CATCH_ROUNDS: CatchRound[] = [
     speedPxPerSec: 44,
     umbrellas: [
       { id: 'u2-a', text: 'Healthy eating keeps our body strong.', isCorrectMainIdea: true, wrongReason: '' },
-      { id: 'u2-b', text: 'All healthy food must be blue.', isCorrectMainIdea: false, wrongReason: 'Healthy fruits and vegetables come in every colour!' },
       { id: 'u2-c', text: 'People should never drink water.', isCorrectMainIdea: false, wrongReason: 'Drinking clean water is super important for health!' },
+      { id: 'u2-b', text: 'All healthy food must be blue.', isCorrectMainIdea: false, wrongReason: 'Healthy fruits and vegetables come in every colour!' },
     ],
     raindrops: [
       { id: 'h1', text: 'Fruits & veggies give vitamins.', emoji: '🥦', isSupportingDetail: true, whySupports: 'Vitamins help keep your body healthy and strong!' },
@@ -80,8 +80,8 @@ const CATCH_ROUNDS: CatchRound[] = [
     topic: 'Protecting the Environment',
     speedPxPerSec: 54,
     umbrellas: [
-      { id: 'u3-a', text: 'Small actions help protect our Earth.', isCorrectMainIdea: true, wrongReason: '' },
       { id: 'u3-b', text: 'Throwing litter in rivers helps fish.', isCorrectMainIdea: false, wrongReason: 'Litter harms fish and pollutes clean water!' },
+      { id: 'u3-a', text: 'Small actions help protect our Earth.', isCorrectMainIdea: true, wrongReason: '' },
       { id: 'u3-c', text: 'Trees grow best without sunlight.', isCorrectMainIdea: false, wrongReason: 'Green trees need sunlight to survive and make clean air!' },
     ],
     raindrops: [
