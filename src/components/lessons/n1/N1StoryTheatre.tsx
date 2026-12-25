@@ -71,14 +71,14 @@ const STORY_QUESTIONS = [
   {
     id: 'q1',
     question: '1. Who is the main character in the story?',
-    options: ['Riya (and her puppy Bruno)', 'A postman', 'A grey cat'],
-    correctIndex: 0,
+    options: ['A grey cat', 'A postman', 'Riya (and her puppy Bruno)'],
+    correctIndex: 2,
     explanation: 'The story follows Riya searching for her missing puppy Bruno!',
   },
   {
     id: 'q2',
     question: '2. Where was Riya playing?',
-    options: ['Inside a library', 'In the garden', 'At the beach'],
+    options: ['At the beach', 'In the garden', 'Inside a library'],
     correctIndex: 1,
     explanation: 'Scene 1 shows Riya tossing the ball for Bruno in the sunny garden.',
   },
@@ -97,11 +97,11 @@ const STORY_QUESTIONS = [
     id: 'q4',
     question: '4. How did Riya find him?',
     options: [
-      'She followed his tiny footprints near the flowers to behind a flower pot.',
       'She asked a squirrel on the roof.',
+      'She followed his tiny footprints near the flowers to behind a flower pot.',
       'She waited until next morning.',
     ],
-    correctIndex: 0,
+    correctIndex: 1,
     explanation: 'Riya spotted Bruno’s tiny footprints near the flowers and found him sleeping behind a flower pot!',
   },
 ];
