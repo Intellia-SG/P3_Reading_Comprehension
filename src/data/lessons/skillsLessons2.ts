@@ -68,8 +68,8 @@ export const SKILLS_LESSONS_2: Lesson[] = [
             question: 'Why did water collect on the playground?',
             options: [
               'Heavy rain fell and wet leaves blocked the drain grate.',
-              'Students watered the swings with a hose.',
               'Nobody wanted to play football.',
+              'Students watered the swings with a hose.',
             ],
             correctIndex: 0,
             explanation: 'Heavy rain plus wet leaves blocking the drain caused water to collect across the field.',
@@ -182,11 +182,11 @@ export const SKILLS_LESSONS_2: Lesson[] = [
           checkpoint: {
             question: 'Which clues supported the conclusion that Sam ate Sara’s sandwich?',
             options: [
-              'The empty lunchbox, golden crumb trail, and Sam smiling with a crumb on his chin.',
               'A locked door and a rainy window.',
+              'The empty lunchbox, golden crumb trail, and Sam smiling with a crumb on his chin.',
               'A spilled bottle of paint.',
             ],
-            correctIndex: 0,
+            correctIndex: 1,
             explanation: 'All three clues together prove Sam ate the sandwich!',
           },
         },
@@ -214,8 +214,8 @@ export const SKILLS_LESSONS_2: Lesson[] = [
         hint: 'Where is Dad if his work shoes are gone during heavy rain?',
         explanation: 'Dad took the umbrella when he left for work in the rain.',
         options: [
-          { id: 'c1', label: 'Dad left for work in the rain with the umbrella.', emoji: '☂️', isCorrect: true },
           { id: 'c2', label: 'Dad is still asleep upstairs.', emoji: '😴', isCorrect: false },
+          { id: 'c1', label: 'Dad left for work in the rain with the umbrella.', emoji: '☂️', isCorrect: true },
         ],
       },
       {
@@ -299,11 +299,11 @@ export const SKILLS_LESSONS_2: Lesson[] = [
           checkpoint: {
             question: 'Which sentence proves that birds are nearby?',
             options: [
-              '"They heard tiny sparrows singing together above their heads."',
               '"The bark was rough and brown."',
               '"Maya and Liam walked on the trail."',
+              '"They heard tiny sparrows singing together above their heads."',
             ],
-            correctIndex: 0,
+            correctIndex: 2,
             explanation: 'Hearing tiny sparrows singing directly proves birds are nearby!',
           },
         },
