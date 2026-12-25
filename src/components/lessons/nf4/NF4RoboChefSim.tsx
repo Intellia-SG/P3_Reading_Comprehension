@@ -66,8 +66,8 @@ const MISSIONS: RoboMission[] = [
     descQuestion: {
       prompt: 'Which sentence is a DESCRIPTION of the finished sandwich (not an instruction)?',
       options: [
-        { text: 'The sandwich is layered with bright yellow cheese and crisp green lettuce.', isDescription: true },
         { text: 'Next, lay a slice of golden cheese onto the bread.', isDescription: false },
+        { text: 'The sandwich is layered with bright yellow cheese and crisp green lettuce.', isDescription: true },
       ],
       explanation: 'Describing the colours and crunchiness ("bright yellow", "crisp green") is a DESCRIPTION!',
     },
@@ -118,8 +118,8 @@ const MISSIONS: RoboMission[] = [
     descQuestion: {
       prompt: 'Which sentence is a DESCRIPTION of the paper boat?',
       options: [
-        { text: 'The blue paper boat is crisp, lightweight, and floats calmly.', isDescription: true },
         { text: 'First, fold the rectangular blue paper in half.', isDescription: false },
+        { text: 'The blue paper boat is crisp, lightweight, and floats calmly.', isDescription: true },
       ],
       explanation: 'Describing words ("crisp, lightweight") paint a picture of the boat!',
     },
