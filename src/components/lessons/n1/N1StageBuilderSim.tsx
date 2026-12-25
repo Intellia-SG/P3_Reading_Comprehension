@@ -68,8 +68,8 @@ const ROUNDS: DirectorRound[] = [
     requiredIds: ['bg-park', 'act-maya', 'act-bird', 'prop-basket'],
     followUpQuestion: {
       prompt: 'Action Check! What did Maya toss to the blue bird?',
-      options: ['A tiny crumb', 'A snowcone', 'A soccer ball'],
-      correctIndex: 0,
+      options: ['A snowcone', 'A soccer ball', 'A tiny crumb'],
+      correctIndex: 2,
       explanation: 'Sentence 4 tells us Maya smiled and tossed the bird a tiny crumb.',
     },
     xpReward: 50,
@@ -100,11 +100,11 @@ const ROUNDS: DirectorRound[] = [
     followUpQuestion: {
       prompt: 'Action Check! Why did Sam’s toy boat move toward the tall reeds?',
       options: [
-        'A sudden gust of wind pushed it.',
         'The frog rowed it with oars.',
+        'A sudden gust of wind pushed it.',
         'The pond dried up completely.',
       ],
-      correctIndex: 0,
+      correctIndex: 1,
       explanation: 'Sentence 2 explains that a sudden gust of wind pushed the little boat toward the reeds.',
     },
     xpReward: 60,
@@ -135,7 +135,7 @@ const ROUNDS: DirectorRound[] = [
     requiredIds: ['bg-lib', 'act-lina', 'act-mrtan', 'prop-book', 'prop-star'],
     followUpQuestion: {
       prompt: 'Director Finale Check! What did Mr Tan put on Lina’s card?',
-      options: ['A golden star stamp', 'A red sticker frog', 'A library fine'],
+      options: ['A golden star stamp', 'A library fine', 'A red sticker frog'],
       correctIndex: 0,
       explanation: 'Sentence 3 tells us Librarian Mr Tan stamped her card with a golden star!',
     },
