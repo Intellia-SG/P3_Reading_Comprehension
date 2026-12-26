@@ -9,6 +9,7 @@ const EMPTY_RECORD: LessonProgressRecord = {
   completed: false,
 };
 
+/** Loads saved reading comprehension progress from browser localStorage. */
 export function loadProgress(): ProgressMap {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -20,6 +21,7 @@ export function loadProgress(): ProgressMap {
   }
 }
 
+/** Persists the current lesson progress map to localStorage. */
 export function saveProgress(map: ProgressMap): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
@@ -28,6 +30,7 @@ export function saveProgress(map: ProgressMap): void {
   }
 }
 
+/** Clears all saved progress across every lesson from localStorage. */
 export function clearProgress(): void {
   try {
     localStorage.removeItem(STORAGE_KEY);
@@ -36,6 +39,7 @@ export function clearProgress(): void {
   }
 }
 
+/** Returns a new progress map with the specified lesson's progress removed. */
 export function resetLessonRecord(map: ProgressMap, lessonId: string): ProgressMap {
   if (!(lessonId in map)) return map;
   const next = { ...map };
@@ -47,6 +51,7 @@ export function getLessonRecord(map: ProgressMap, lessonId: string): LessonProgr
   return map[lessonId] ?? EMPTY_RECORD;
 }
 
+/** Computes completion percentage (0-100) from phase views and solved tasks. */
 export function computeLessonPercent(record: LessonProgressRecord, totalTasks: number): number {
   let score = 0;
   if (record.introViewed) score += 20;
